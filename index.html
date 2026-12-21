@@ -191,15 +191,71 @@
       <div id="myths-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- TAB 3: Video Library (Placeholder Shell) -->
+    <!-- TAB 3: Video Library & Smart YouTube Search -->
     <section id="tab-videos" class="tab-panel hidden">
-      <div class="card rounded-lg p-8 text-center">
-        <span class="inline-block px-2.5 py-1 rounded text-[11px] font-semibold bg-[#2b7de9]/20 text-[#6ab0ff] mb-3">Coming Soon</span>
-        <h2 class="text-lg font-semibold text-white mb-2">Video Library &amp; Smart YouTube Search</h2>
-        <p class="text-sm text-[#9da5ab] max-w-md mx-auto">
-          This tab will feature a Smart YouTube Search Bar with pre-installed filters for trusted creators like Dr. Layne Norton, Sean Nalewanyj, LeanBeefPatty, and Chris Bumstead—keeping the Research Finder tab strictly pure PubMed.
-        </p>
+      <div class="mb-5">
+        <h2 class="text-lg font-semibold text-white mb-1">Video Library &amp; Smart YouTube Search</h2>
+        <p class="text-sm text-[#9da5ab]">Skip the clickbait. Search YouTube using pre-filtered, curated creators or jump straight to their channels.</p>
       </div>
+
+      <!-- Smart YouTube Search Form -->
+      <form id="yt-search-form" class="card rounded-lg p-4 mb-5 space-y-3">
+        <div class="flex gap-2">
+          <input
+            type="text"
+            id="yt-query-input"
+            class="input-dark flex-1 px-3 py-2 rounded-md text-sm"
+            placeholder="Try: squat form, fat loss, bench press, creatine..."
+            required
+          />
+          <button type="submit" class="btn-primary px-4 py-2 rounded-md text-sm font-semibold transition">
+            Search YouTube →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <select id="yt-creator-select" title="Filter by creator" class="input-dark px-2.5 py-1.5 rounded-md text-xs">
+            <option value="ALL">All Trusted Creators (10)</option>
+            <option value="OPEN">Open YouTube Search (No Creator Filter)</option>
+            <option disabled>──────────</option>
+            <option value="Layne Norton">Dr. Layne Norton (@biolayne1)</option>
+            <option value="Jeff Nippard">Jeff Nippard (@JeffNippard)</option>
+            <option value="Jeremy Ethier">Jeremy Ethier (@JeremyEthier)</option>
+            <option value="Sean Nalewanyj">Sean Nalewanyj (@Sean_Nalewanyj)</option>
+            <option value="Noel Deyzel">Noel Deyzel (@NoelDeyzel)</option>
+            <option value="LeanBeefPatty">LeanBeefPatty (@theleanbeefpatty)</option>
+            <option value="Chris Bumstead">Chris Bumstead (@ChrisBumstead)</option>
+            <option value="Sam Sulek">Sam Sulek (@sam_sulek)</option>
+            <option value="Kiana Docherty">Kiana Docherty (@KianaDocherty)</option>
+            <option value="Will Tennyson">Will Tennyson (@WillTennyson)</option>
+          </select>
+
+          <select id="yt-format-select" title="Filter by video format" class="input-dark px-2.5 py-1.5 rounded-md text-xs">
+            <option value="">Any Video Format</option>
+            <option value="form tutorial">Quick Form Demo / Tutorial</option>
+            <option value="science explained">Science-Based Explainer</option>
+            <option value="beginner guide mistakes">Beginner Guide / Mistakes</option>
+            <option value="podcast">Deep-Dive Podcast</option>
+          </select>
+        </div>
+
+        <!-- Quick Video Suggestions -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="text-xs text-[#9da5ab]">Quick searches:</span>
+          <button type="button" data-ytq="squat form" class="yt-preset px-2 py-0.5 rounded text-xs bg-[#181a1b] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff] transition">Squat form</button>
+          <button type="button" data-ytq="hypertrophy" class="yt-preset px-2 py-0.5 rounded text-xs bg-[#181a1b] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff] transition">Building muscle</button>
+          <button type="button" data-ytq="fat loss" class="yt-preset px-2 py-0.5 rounded text-xs bg-[#181a1b] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff] transition">Fat loss</button>
+          <button type="button" data-ytq="creatine" class="yt-preset px-2 py-0.5 rounded text-xs bg-[#181a1b] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff] transition">Creatine</button>
+          <button type="button" data-ytq="high protein meal" class="yt-preset px-2 py-0.5 rounded text-xs bg-[#181a1b] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff] transition">High-protein meals</button>
+        </div>
+      </form>
+
+      <!-- Curated Channels Directory -->
+      <div class="mb-3 flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-white">Curated Channels (11)</h3>
+        <span class="text-xs text-[#9da5ab]">Opens directly on YouTube</span>
+      </div>
+      <div id="channels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </section>
 
     <!-- TAB 4: Blog (Placeholder Shell) -->
@@ -262,12 +318,10 @@
 
     // --- Curated 20-Topic Pool (4 original + 16 new) ---
     const CURATED_TOPICS = [
-      // Original 4
       { label: "Building Muscle", query: '("resistance training" AND "hypertrophy")' },
       { label: "Fat Loss", query: '("fat loss" AND "protein intake")' },
       { label: "Creatine", query: '("creatine" AND "strength")' },
       { label: "Sleep & Recovery", query: '("sleep" AND "muscle recovery")' },
-      // New 16
       { label: "Caloric Deficit", query: '("caloric restriction" OR "energy deficit") AND "weight loss"' },
       { label: "Hypertrophy", query: '("muscle hypertrophy" AND "resistance training")' },
       { label: "Zone 2 Cardio", query: '("zone 2" OR "moderate intensity continuous training") AND "aerobic"' },
@@ -547,6 +601,97 @@
       renderMyths();
     });
 
+    // --- Video Library & Smart YouTube Search ---
+    const CREATORS_ROSTER = [
+      { name: "Dr. Layne Norton", handle: "@biolayne1", focus: "Nutrition & Myth-Busting" },
+      { name: "Jeff Nippard", handle: "@JeffNippard", focus: "Science-Based Lifting" },
+      { name: "The Jeff Nippard Podcast", handle: "@TheJeffNippardPodcast", focus: "Deep-Dive Science Podcasts" },
+      { name: "Jeremy Ethier", handle: "@JeremyEthier", focus: "Visual Tutorials & Beginner Guides" },
+      { name: "Sean Nalewanyj", handle: "@Sean_Nalewanyj", focus: "No-BS Lifting & Fat Loss" },
+      { name: "Noel Deyzel", handle: "@NoelDeyzel", focus: "Encouraging, Practical Advice" },
+      { name: "LeanBeefPatty", handle: "@theleanbeefpatty", focus: "Approachable Workouts & Form" },
+      { name: "Chris Bumstead", handle: "@ChrisBumstead", focus: "Hypertrophy & Training Intensity" },
+      { name: "Sam Sulek", handle: "@sam_sulek", focus: "Straightforward Training Vlogs" },
+      { name: "Kiana Docherty", handle: "@KianaDocherty", focus: "Nutrition Psychology & Habits" },
+      { name: "Will Tennyson", handle: "@WillTennyson", focus: "Relatable Fitness & Food" }
+    ];
+
+    const ALL_CREATOR_NAMES = [
+      "Layne Norton",
+      "Jeff Nippard",
+      "Jeremy Ethier",
+      "Sean Nalewanyj",
+      "Noel Deyzel",
+      "LeanBeefPatty",
+      "Chris Bumstead",
+      "Sam Sulek",
+      "Kiana Docherty",
+      "Will Tennyson"
+    ];
+
+    const channelsGrid = document.getElementById("channels-grid");
+    const ytForm = document.getElementById("yt-search-form");
+    const ytInput = document.getElementById("yt-query-input");
+    const ytCreatorSelect = document.getElementById("yt-creator-select");
+    const ytFormatSelect = document.getElementById("yt-format-select");
+    const ytPresetBtns = document.querySelectorAll(".yt-preset");
+
+    function renderChannels() {
+      channelsGrid.innerHTML = "";
+      CREATORS_ROSTER.forEach((creator) => {
+        const a = document.createElement("a");
+        a.href = `https://www.youtube.com/${creator.handle}`;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = "card rounded-lg p-3.5 flex flex-col justify-between gap-2 transition";
+
+        a.innerHTML = `
+          <div>
+            <div class="text-sm font-semibold text-white">${creator.name}</div>
+            <div class="text-xs text-[#6ab0ff]">${creator.handle}</div>
+          </div>
+          <div class="text-[11px] text-[#9da5ab]">${creator.focus}</div>
+        `;
+        channelsGrid.appendChild(a);
+      });
+    }
+
+    function runYouTubeSearch(rawQuery) {
+      const q = rawQuery.trim();
+      if (!q) return;
+
+      const parts = [q];
+      const creatorChoice = ytCreatorSelect.value;
+      const formatChoice = ytFormatSelect.value;
+
+      if (creatorChoice === "ALL") {
+        const orGroup = ALL_CREATOR_NAMES.map((n) => `"${n}"`).join(" OR ");
+        parts.push(`(${orGroup})`);
+      } else if (creatorChoice !== "OPEN") {
+        parts.push(`"${creatorChoice}"`);
+      }
+
+      if (formatChoice) {
+        parts.push(formatChoice);
+      }
+
+      const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(parts.join(" "))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    ytForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runYouTubeSearch(ytInput.value);
+    });
+
+    ytPresetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const q = btn.getAttribute("data-ytq");
+        ytInput.value = q;
+        runYouTubeSearch(q);
+      });
+    });
+
     // --- PubMed Search Logic ---
     const form = document.getElementById("search-form");
     const input = document.getElementById("query-input");
@@ -744,10 +889,11 @@
       });
     });
 
-    // --- Initialize rotated topics, myths & check URL parameters ---
+    // --- Initialize rotated topics, myths, channels & check URL parameters ---
     window.addEventListener("DOMContentLoaded", () => {
       showRotatedPresets();
       renderMyths();
+      renderChannels();
 
       const params = new URLSearchParams(window.location.search);
       const q = params.get("q");
