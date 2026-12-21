@@ -39,6 +39,11 @@
       color: #ffffff;
       border-color: #2b7de9;
     }
+    .filter-pill.active {
+      background-color: #2b7de9;
+      color: #ffffff;
+      border-color: #2b7de9;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -52,6 +57,7 @@
       </div>
       <nav class="flex flex-wrap gap-2" aria-label="Main navigation">
         <button data-tab="research" class="tab-btn active px-3 py-1.5 rounded-md text-xs font-semibold border border-[#3a3f42] text-[#cfd4d8] transition">Research Finder</button>
+        <button data-tab="myths" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Myth vs. Evidence</button>
         <button data-tab="videos" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Video Library</button>
         <button data-tab="blog" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Blog</button>
         <button data-tab="recipes" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Recipes</button>
@@ -135,7 +141,46 @@
       <div id="footer-link" class="mt-4 text-right text-xs"></div>
     </section>
 
-    <!-- TAB 2: Video Library (Placeholder Shell) -->
+    <!-- TAB 2: Myth vs. Evidence Library -->
+    <section id="tab-myths" class="tab-panel hidden">
+      <div class="mb-5">
+        <h2 class="text-lg font-semibold text-white mb-1">Myth vs. Evidence</h2>
+        <p class="text-sm text-[#9da5ab]">Quick verdicts on common fitness claims, each linked straight to the underlying PubMed studies.</p>
+      </div>
+
+      <!-- Controls: Category Filter + Shuffle + Show All -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+        <div id="myth-categories" class="flex flex-wrap gap-2">
+          <button type="button" data-cat="All" class="filter-pill active px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] transition">All</button>
+          <button type="button" data-cat="Nutrition" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Nutrition</button>
+          <button type="button" data-cat="Training" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Training</button>
+          <button type="button" data-cat="Supplements" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Supplements</button>
+          <button type="button" data-cat="Recovery" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Recovery</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="shuffle-myths-btn"
+            class="px-2.5 py-1 rounded text-xs text-[#9da5ab] hover:text-white border border-dashed border-[#3a3f42] hover:border-[#4da3ff] transition"
+          >
+            ↻ Shuffle 4
+          </button>
+          <button
+            type="button"
+            id="toggle-all-myths-btn"
+            class="px-2.5 py-1 rounded text-xs bg-[#222527] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff] transition"
+          >
+            Show All (16)
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="myths-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 3: Video Library (Placeholder Shell) -->
     <section id="tab-videos" class="tab-panel hidden">
       <div class="card rounded-lg p-8 text-center">
         <span class="inline-block px-2.5 py-1 rounded text-[11px] font-semibold bg-[#2b7de9]/20 text-[#6ab0ff] mb-3">Coming Soon</span>
@@ -146,7 +191,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: Blog (Placeholder Shell) -->
+    <!-- TAB 4: Blog (Placeholder Shell) -->
     <section id="tab-blog" class="tab-panel hidden">
       <div class="card rounded-lg p-8 text-center">
         <span class="inline-block px-2.5 py-1 rounded text-[11px] font-semibold bg-[#2b7de9]/20 text-[#6ab0ff] mb-3">Coming Soon</span>
@@ -157,7 +202,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: Recipes (Placeholder Shell) -->
+    <!-- TAB 5: Recipes (Placeholder Shell) -->
     <section id="tab-recipes" class="tab-panel hidden">
       <div class="card rounded-lg p-8 text-center">
         <span class="inline-block px-2.5 py-1 rounded text-[11px] font-semibold bg-[#2b7de9]/20 text-[#6ab0ff] mb-3">Coming Soon</span>
@@ -179,14 +224,16 @@
     const tabBtns = document.querySelectorAll(".tab-btn");
     const tabPanels = document.querySelectorAll(".tab-panel");
 
+    function switchTab(target) {
+      tabBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-tab") === target));
+      tabPanels.forEach((panel) => {
+        panel.classList.toggle("hidden", panel.id !== `tab-${target}`);
+      });
+    }
+
     tabBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-tab");
-        tabBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        tabPanels.forEach((panel) => {
-          panel.classList.toggle("hidden", panel.id !== `tab-${target}`);
-        });
+        switchTab(btn.getAttribute("data-tab"));
       });
     });
 
@@ -220,14 +267,12 @@
     const presetsContainer = document.getElementById("presets-container");
     const shufflePresetsBtn = document.getElementById("shuffle-presets-btn");
 
-    // Pick a deterministic starting index based on the calendar day so topics rotate daily
-    function getDailyOffset() {
-      const today = new Date();
-      const dayNumber = Math.floor(today.getTime() / (1000 * 60 * 60 * 24));
-      return (dayNumber * PRESETS_PER_VIEW) % CURATED_TOPICS.length;
+    function getDailyOffset(listLength, batchSize) {
+      const dayNumber = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+      return (dayNumber * batchSize) % listLength;
     }
 
-    let currentOffset = getDailyOffset();
+    let currentOffset = getDailyOffset(CURATED_TOPICS.length, PRESETS_PER_VIEW);
 
     function renderPresets(topics) {
       presetsContainer.innerHTML = "";
@@ -255,6 +300,227 @@
     shufflePresetsBtn.addEventListener("click", () => {
       currentOffset = (currentOffset + PRESETS_PER_VIEW) % CURATED_TOPICS.length;
       showRotatedPresets();
+    });
+
+    // --- Myth vs. Evidence Bank (16 items) ---
+    const MYTHS_BANK = [
+      {
+        category: "Nutrition",
+        status: "Myth",
+        myth: "You must chug protein within 30 minutes of finishing your workout.",
+        verdict: "Total daily protein matters far more than a narrow 30-minute window; spacing meals within a few hours of lifting is usually plenty.",
+        query: '("protein timing" OR "anabolic window") AND "hypertrophy"'
+      },
+      {
+        category: "Nutrition",
+        status: "Myth",
+        myth: "Your body can only absorb 30 grams of protein in one sitting.",
+        verdict: "Your gut absorbs nearly all protein you eat—larger meals simply digest slower and can still support muscle building over several hours.",
+        query: '("protein absorption" OR "anabolic response") AND "meal"'
+      },
+      {
+        category: "Nutrition",
+        status: "Myth",
+        myth: "Eating carbs after 6 PM automatically turns into body fat.",
+        verdict: "Fat gain comes from a sustained calorie surplus over time, not the clock on the wall when you eat carbohydrates.",
+        query: '("meal timing" OR "night eating") AND "weight loss"'
+      },
+      {
+        category: "Nutrition",
+        status: "Nuanced",
+        myth: "Low-carb diets are inherently superior for losing body fat.",
+        verdict: "When calories and protein are matched, low-carb and low-fat diets generally produce very similar fat loss results.",
+        query: '("low-carbohydrate diet" AND "low-fat diet") AND "weight loss"'
+      },
+      {
+        category: "Nutrition",
+        status: "Nuanced",
+        myth: "Artificial sweeteners cause automatic weight gain.",
+        verdict: "Swapping sugary drinks for diet options typically helps reduce calorie intake and supports weight loss in human trials.",
+        query: '("non-nutritive sweeteners" OR "artificial sweeteners") AND "body weight"'
+      },
+      {
+        category: "Training",
+        status: "Myth",
+        myth: "Doing cardio automatically kills your muscle gains.",
+        verdict: "Moderate cardio rarely blunts muscle growth, especially when separated from heavy lifting and paired with adequate calories and protein.",
+        query: '("concurrent training" AND "hypertrophy")'
+      },
+      {
+        category: "Training",
+        status: "Myth",
+        myth: "You have to lift to complete muscular failure on every set to grow.",
+        verdict: "Stopping 1–3 reps shy of failure typically builds similar muscle with less fatigue and easier recovery.",
+        query: '("muscular failure" OR "proximity to failure") AND "hypertrophy"'
+      },
+      {
+        category: "Training",
+        status: "Myth",
+        myth: "You can spot-reduce belly fat by doing lots of ab exercises.",
+        verdict: "Ab training strengthens core muscles, but fat loss happens systemically across the body in response to a calorie deficit.",
+        query: '("spot reduction" OR "localized fat loss") AND "exercise"'
+      },
+      {
+        category: "Training",
+        status: "Myth",
+        myth: "Heavy squats past parallel are bad for healthy knees.",
+        verdict: "Full-depth squats with controlled technique are generally safe for healthy knees and can strengthen surrounding muscles.",
+        query: '("deep squat" OR "squat depth") AND "knee"'
+      },
+      {
+        category: "Supplements",
+        status: "Myth",
+        myth: "Creatine causes kidney damage in healthy adults.",
+        verdict: "Decades of research show creatine monohydrate at standard doses (3–5 g/day) is generally safe for healthy individuals.",
+        query: '("creatine" AND "kidney" OR "renal")'
+      },
+      {
+        category: "Supplements",
+        status: "Nuanced",
+        myth: "Collagen is just as good as whey for building muscle.",
+        verdict: "Collagen may help tendons and joints, but it is low in leucine and inferior to whey or complete plant proteins for muscle growth.",
+        query: '("collagen" AND "whey") AND "muscle protein synthesis"'
+      },
+      {
+        category: "Supplements",
+        status: "Myth",
+        myth: "Plant-based proteins cannot build muscle effectively.",
+        verdict: "When total daily protein and leucine are high enough, pea/soy blends can support muscle growth comparable to dairy protein.",
+        query: '("plant-based protein" OR "pea protein") AND "muscle protein synthesis"'
+      },
+      {
+        category: "Supplements",
+        status: "Myth",
+        myth: "You need to cycle off creatine every few months.",
+        verdict: "There is no evidence that healthy users need to cycle off creatine; daily consistent use keeps muscle stores saturated.",
+        query: '("creatine supplementation" AND "long-term") AND "safety"'
+      },
+      {
+        category: "Recovery",
+        status: "Myth",
+        myth: "Muscle soreness (DOMS) is required for a workout to be effective.",
+        verdict: "Soreness mostly reflects new or unfamiliar stress—consistent strength and rep progression is a much better sign of growth.",
+        query: '("delayed onset muscle soreness" OR "DOMS") AND "hypertrophy"'
+      },
+      {
+        category: "Recovery",
+        status: "Supported",
+        myth: "Cutting sleep short makes it harder to keep muscle while dieting.",
+        verdict: "Evidence shows sleep restriction shifts weight loss away from fat and toward lean muscle tissue while increasing hunger.",
+        query: '("sleep restriction" OR "sleep deprivation") AND "fat loss" AND "lean mass"'
+      },
+      {
+        category: "Recovery",
+        status: "Nuanced",
+        myth: "Ice baths right after lifting always improve your training results.",
+        verdict: "Cold plunges may ease soreness quickly, but doing them immediately after lifting can blunt strength and muscle adaptations.",
+        query: '("cold water immersion" AND "hypertrophy")'
+      }
+    ];
+
+    const MYTHS_PER_VIEW = 4;
+    const mythsGrid = document.getElementById("myths-grid");
+    const mythCatBtns = document.querySelectorAll("#myth-categories .filter-pill");
+    const shuffleMythsBtn = document.getElementById("shuffle-myths-btn");
+    const toggleAllMythsBtn = document.getElementById("toggle-all-myths-btn");
+
+    let activeMythCategory = "All";
+    let showAllMyths = false;
+    let mythOffset = getDailyOffset(MYTHS_BANK.length, MYTHS_PER_VIEW);
+
+    function getStatusBadgeClass(status) {
+      if (status === "Myth") return "bg-red-500/15 text-red-300 border border-red-500/30";
+      if (status === "Supported") return "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+      return "bg-amber-500/15 text-amber-300 border border-amber-500/30";
+    }
+
+    function renderMyths() {
+      const filtered = activeMythCategory === "All"
+        ? MYTHS_BANK
+        : MYTHS_BANK.filter((m) => m.category === activeMythCategory);
+
+      toggleAllMythsBtn.textContent = showAllMyths
+        ? `Show Featured (${Math.min(MYTHS_PER_VIEW, filtered.length)})`
+        : `Show All (${filtered.length})`;
+
+      let toDisplay = filtered;
+      if (!showAllMyths && filtered.length > MYTHS_PER_VIEW) {
+        const start = mythOffset % filtered.length;
+        toDisplay = [];
+        for (let i = 0; i < MYTHS_PER_VIEW; i++) {
+          toDisplay.push(filtered[(start + i) % filtered.length]);
+        }
+      }
+
+      mythsGrid.innerHTML = "";
+      toDisplay.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "card rounded-lg p-4 flex flex-col justify-between gap-3 transition";
+
+        const top = document.createElement("div");
+        top.className = "space-y-2";
+
+        const metaRow = document.createElement("div");
+        metaRow.className = "flex items-center justify-between gap-2";
+
+        const badge = document.createElement("span");
+        badge.className = `px-2 py-0.5 rounded text-[11px] font-semibold ${getStatusBadgeClass(item.status)}`;
+        badge.textContent = item.status;
+
+        const cat = document.createElement("span");
+        cat.className = "text-[11px] text-[#9da5ab]";
+        cat.textContent = item.category;
+
+        metaRow.appendChild(badge);
+        metaRow.appendChild(cat);
+
+        const title = document.createElement("h3");
+        title.className = "text-sm font-semibold text-white leading-snug";
+        title.textContent = `“${item.myth}”`;
+
+        const verdict = document.createElement("p");
+        verdict.className = "text-xs text-[#cfd4d8] leading-relaxed";
+        verdict.textContent = item.verdict;
+
+        top.appendChild(metaRow);
+        top.appendChild(title);
+        top.appendChild(verdict);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "self-start text-xs font-medium text-[#6ab0ff] hover:underline";
+        btn.textContent = "Check the studies →";
+        btn.addEventListener("click", () => {
+          switchTab("research");
+          input.value = item.query;
+          searchPubMed();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        card.appendChild(top);
+        card.appendChild(btn);
+        mythsGrid.appendChild(card);
+      });
+    }
+
+    mythCatBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeMythCategory = btn.getAttribute("data-cat");
+        mythCatBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        mythOffset = 0;
+        renderMyths();
+      });
+    });
+
+    shuffleMythsBtn.addEventListener("click", () => {
+      showAllMyths = false;
+      mythOffset += MYTHS_PER_VIEW;
+      renderMyths();
+    });
+
+    toggleAllMythsBtn.addEventListener("click", () => {
+      showAllMyths = !showAllMyths;
+      renderMyths();
     });
 
     // --- PubMed Search Logic ---
@@ -454,9 +720,10 @@
       });
     });
 
-    // --- Initialize rotated topics & check URL parameters ---
+    // --- Initialize rotated topics, myths & check URL parameters ---
     window.addEventListener("DOMContentLoaded", () => {
       showRotatedPresets();
+      renderMyths();
 
       const params = new URLSearchParams(window.location.search);
       const q = params.get("q");
