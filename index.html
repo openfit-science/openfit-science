@@ -69,13 +69,18 @@
         <p class="text-sm text-[#9da5ab]">Search peer-reviewed studies directly without paywalls or fluff.</p>
       </div>
 
-      <!-- Quick Topic Presets -->
+      <!-- Rotating Quick Topic Presets (20-topic curated pool) -->
       <div class="mb-4 flex flex-wrap items-center gap-2">
-        <span class="text-xs text-[#9da5ab] mr-1">Quick topics:</span>
-        <button type="button" class="preset-btn px-2.5 py-1 rounded text-xs bg-[#222527] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff]" data-query='("resistance training" AND "hypertrophy")'>Building Muscle</button>
-        <button type="button" class="preset-btn px-2.5 py-1 rounded text-xs bg-[#222527] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff]" data-query='("fat loss" AND "protein intake")'>Fat Loss</button>
-        <button type="button" class="preset-btn px-2.5 py-1 rounded text-xs bg-[#222527] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff]" data-query='("creatine" AND "strength")'>Creatine</button>
-        <button type="button" class="preset-btn px-2.5 py-1 rounded text-xs bg-[#222527] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff]" data-query='("sleep" AND "muscle recovery")'>Sleep &amp; Recovery</button>
+        <span class="text-xs text-[#9da5ab] mr-1">Featured topics:</span>
+        <div id="presets-container" class="flex flex-wrap items-center gap-2"></div>
+        <button
+          type="button"
+          id="shuffle-presets-btn"
+          title="Show different curated topics"
+          class="px-2 py-1 rounded text-xs text-[#9da5ab] hover:text-white border border-dashed border-[#3a3f42] hover:border-[#4da3ff] transition"
+        >
+          ↻ Shuffle
+        </button>
       </div>
 
       <!-- Search Form -->
@@ -125,7 +130,7 @@
       </form>
 
       <!-- Status & Results -->
-      <div id="status" class="text-xs text-[#9da5ab] mb-3">Enter a topic or pick a quick preset above to fetch the top 5 PubMed studies.</div>
+      <div id="status" class="text-xs text-[#9da5ab] mb-3">Enter a topic or pick a featured topic above to fetch the top 5 PubMed studies.</div>
       <ul id="results-list" class="space-y-3"></ul>
       <div id="footer-link" class="mt-4 text-right text-xs"></div>
     </section>
@@ -183,6 +188,73 @@
           panel.classList.toggle("hidden", panel.id !== `tab-${target}`);
         });
       });
+    });
+
+    // --- Curated 20-Topic Pool (4 original + 16 new) ---
+    const CURATED_TOPICS = [
+      // Original 4
+      { label: "Building Muscle", query: '("resistance training" AND "hypertrophy")' },
+      { label: "Fat Loss", query: '("fat loss" AND "protein intake")' },
+      { label: "Creatine", query: '("creatine" AND "strength")' },
+      { label: "Sleep & Recovery", query: '("sleep" AND "muscle recovery")' },
+      // New 16
+      { label: "Caloric Deficit", query: '("caloric restriction" OR "energy deficit") AND "weight loss"' },
+      { label: "Hypertrophy", query: '("muscle hypertrophy" AND "resistance training")' },
+      { label: "Zone 2 Cardio", query: '("zone 2" OR "moderate intensity continuous training") AND "aerobic"' },
+      { label: "VO2 Max", query: '("VO2 max" OR "cardiorespiratory fitness") AND "longevity"' },
+      { label: "Fiber & Cholesterol", query: '("dietary fiber" AND "LDL cholesterol")' },
+      { label: "Artificial Sweeteners", query: '("non-nutritive sweeteners" OR "artificial sweeteners") AND "body weight"' },
+      { label: "Protein Timing", query: '("protein timing" OR "anabolic window") AND "muscle"' },
+      { label: "Low Carb Diets", query: '("low-carbohydrate diet" OR "ketogenic") AND "weight loss"' },
+      { label: "Protein Absorption", query: '("protein absorption" OR "anabolic response") AND "meal"' },
+      { label: "GLP-1s", query: '("GLP-1" OR "semaglutide") AND "weight loss"' },
+      { label: "Reverse Dieting", query: '("metabolic adaptation" OR "refeeding") AND "energy expenditure"' },
+      { label: "Oatmeal Consumption", query: '("oats" OR "beta-glucan") AND "cholesterol"' },
+      { label: "Training to Failure", query: '("muscular failure" OR "proximity to failure") AND "hypertrophy"' },
+      { label: "Collagen Protein", query: '("collagen" AND ("tendon" OR "joint pain" OR "muscle"))' },
+      { label: "Plant Proteins", query: '("plant-based protein" OR "pea protein") AND "muscle protein synthesis"' },
+      { label: "Intermittent Fasting", query: '("intermittent fasting" OR "time-restricted eating") AND "body composition"' }
+    ];
+
+    const PRESETS_PER_VIEW = 4;
+    const presetsContainer = document.getElementById("presets-container");
+    const shufflePresetsBtn = document.getElementById("shuffle-presets-btn");
+
+    // Pick a deterministic starting index based on the calendar day so topics rotate daily
+    function getDailyOffset() {
+      const today = new Date();
+      const dayNumber = Math.floor(today.getTime() / (1000 * 60 * 60 * 24));
+      return (dayNumber * PRESETS_PER_VIEW) % CURATED_TOPICS.length;
+    }
+
+    let currentOffset = getDailyOffset();
+
+    function renderPresets(topics) {
+      presetsContainer.innerHTML = "";
+      topics.forEach((topic) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "preset-btn px-2.5 py-1 rounded text-xs bg-[#222527] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff] transition";
+        btn.textContent = topic.label;
+        btn.addEventListener("click", () => {
+          input.value = topic.query;
+          searchPubMed();
+        });
+        presetsContainer.appendChild(btn);
+      });
+    }
+
+    function showRotatedPresets() {
+      const slice = [];
+      for (let i = 0; i < PRESETS_PER_VIEW; i++) {
+        slice.push(CURATED_TOPICS[(currentOffset + i) % CURATED_TOPICS.length]);
+      }
+      renderPresets(slice);
+    }
+
+    shufflePresetsBtn.addEventListener("click", () => {
+      currentOffset = (currentOffset + PRESETS_PER_VIEW) % CURATED_TOPICS.length;
+      showRotatedPresets();
     });
 
     // --- PubMed Search Logic ---
@@ -349,7 +421,6 @@
           resultsList.appendChild(li);
         });
 
-        // Build matching web URL for "View all results on PubMed"
         let webTerm = fullTerm;
         if (relDays) {
           const years = Math.round(Number(relDays) / 365);
@@ -383,15 +454,10 @@
       });
     });
 
-    document.querySelectorAll(".preset-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        input.value = btn.getAttribute("data-query");
-        searchPubMed();
-      });
-    });
-
-    // --- Auto-run search if opened from Chrome extension with URL parameters ---
+    // --- Initialize rotated topics & check URL parameters ---
     window.addEventListener("DOMContentLoaded", () => {
+      showRotatedPresets();
+
       const params = new URLSearchParams(window.location.search);
       const q = params.get("q");
       if (!q) return;
@@ -407,6 +473,3 @@
   </script>
 </body>
 </html>
-```[cite: 3, 4, 5]
-
-<FollowUp label="Want me to give you the updated popup.js snippet with your new GitHub Pages URL?" query="Yes, give me the updated popup.js snippet pointing to [https://openfit-science.github.io/openfit-science/](https://openfit-science.github.io/openfit-science/) so I can connect the Chrome extension."/>
