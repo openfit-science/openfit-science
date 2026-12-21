@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenFit Science — Simple, Evidence-Based Fitness</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #181a1b;
+      color: #e8e6e3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .card {
+      background-color: #222527;
+      border: 1px solid #303437;
+    }
+    .card:hover {
+      border-color: #4da3ff;
+    }
+    .input-dark {
+      background-color: #232628;
+      border: 1px solid #3a3f42;
+      color: #e8e6e3;
+    }
+    .input-dark:focus {
+      outline: none;
+      border-color: #4da3ff;
+    }
+    .btn-primary {
+      background-color: #2b7de9;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: #1f6ed4;
+    }
+    .tab-btn.active {
+      background-color: #2b7de9;
+      color: #ffffff;
+      border-color: #2b7de9;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header & Navigation Shell -->
+  <header class="border-b border-[#2c3033] bg-[#181a1b]/95 sticky top-0 z-10 backdrop-blur">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h1 class="text-xl font-bold text-white tracking-tight">OpenFit <span class="text-[#4da3ff]">Science</span></h1>
+        <p class="text-xs text-[#9da5ab]">Free, no-nonsense health, nutrition &amp; lifting resources.</p>
+      </div>
+      <nav class="flex flex-wrap gap-2" aria-label="Main navigation">
+        <button data-tab="research" class="tab-btn active px-3 py-1.5 rounded-md text-xs font-semibold border border-[#3a3f42] text-[#cfd4d8] transition">Research Finder</button>
+        <button data-tab="videos" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Video Library</button>
+        <button data-tab="blog" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Blog</button>
+        <button data-tab="recipes" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Recipes</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl w-full mx-auto px-4 py-6 flex-1">
+
+    <!-- TAB 1: Research Finder (Active PubMed Engine) -->
+    <section id="tab-research" class="tab-panel">
+      <div class="mb-5">
+        <h2 class="text-lg font-semibold text-white mb-1">PubMed Research Finder</h2>
+        <p class="text-sm text-[#9da5ab]">Search peer-reviewed studies directly without paywalls or fluff.</p>
+      </div>
+
+      <!-- Quick Topic Presets -->
+      <div class="mb-4 flex flex-wrap items-center gap-2">
+        <span class="text-xs text-[#9da5ab] mr-1">Quick topics:</span>
+        <button type="button" class="preset-btn px-2.5 py-1 rounded text-xs bg-[#222527] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff]" data-query='("resistance training" AND "hypertrophy")'>Building Muscle</button>
+        <button type="button" class="preset-btn px-2.5 py-1 rounded text-xs bg-[#222527] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff]" data-query='("fat loss" AND "protein intake")'>Fat Loss</button>
+        <button type="button" class="preset-btn px-2.5 py-1 rounded text-xs bg-[#222527] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff]" data-query='("creatine" AND "strength")'>Creatine</button>
+        <button type="button" class="preset-btn px-2.5 py-1 rounded text-xs bg-[#222527] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff]" data-query='("sleep" AND "muscle recovery")'>Sleep &amp; Recovery</button>
+      </div>
+
+      <!-- Search Form -->
+      <form id="search-form" class="card rounded-lg p-4 mb-5 space-y-3">
+        <div class="flex gap-2">
+          <input
+            type="text"
+            id="query-input"
+            class="input-dark flex-1 px-3 py-2 rounded-md text-sm"
+            placeholder="Try: creatine, protein timing, squat depth..."
+            required
+          />
+          <button type="submit" id="search-btn" class="btn-primary px-4 py-2 rounded-md text-sm font-semibold transition">
+            Search
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <select id="type-select" title="Study design" class="input-dark px-2.5 py-1.5 rounded-md text-xs">
+            <option value="">All Study Types</option>
+            <option value="meta">Big Picture Summaries (Meta-Analysis)</option>
+            <option value="rct">Direct Tests (RCT)</option>
+          </select>
+
+          <select id="date-select" title="Publication date range" class="input-dark px-2.5 py-1.5 rounded-md text-xs">
+            <option value="">Any Time</option>
+            <option value="1825">Last 5 Years</option>
+            <option value="3650">Last 10 Years</option>
+          </select>
+
+          <select id="sort-select" title="Sort order" class="input-dark px-2.5 py-1.5 rounded-md text-xs">
+            <option value="relevance">Sort: Most Relevant</option>
+            <option value="pub_date">Sort: Most Recent</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5 pt-1 text-xs text-[#cfd4d8]">
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" id="humans-check" class="accent-[#2b7de9]" checked />
+            <span>Humans Only</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" id="free-check" class="accent-[#2b7de9]" />
+            <span>Free Full Text</span>
+          </label>
+        </div>
+      </form>
+
+      <!-- Status & Results -->
+      <div id="status" class="text-xs text-[#9da5ab] mb-3">Enter a topic or pick a quick preset above to fetch the top 5 PubMed studies.</div>
+      <ul id="results-list" class="space-y-3"></ul>
+      <div id="footer-link" class="mt-4 text-right text-xs"></div>
+    </section>
+
+    <!-- TAB 2: Video Library (Placeholder Shell) -->
+    <section id="tab-videos" class="tab-panel hidden">
+      <div class="card rounded-lg p-8 text-center">
+        <span class="inline-block px-2.5 py-1 rounded text-[11px] font-semibold bg-[#2b7de9]/20 text-[#6ab0ff] mb-3">Coming Soon</span>
+        <h2 class="text-lg font-semibold text-white mb-2">Video Library &amp; Smart YouTube Search</h2>
+        <p class="text-sm text-[#9da5ab] max-w-md mx-auto">
+          This tab will feature a Smart YouTube Search Bar with pre-installed filters for trusted creators like Dr. Layne Norton, Sean Nalewanyj, LeanBeefPatty, and Chris Bumstead—keeping the Research Finder tab strictly pure PubMed.
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 3: Blog (Placeholder Shell) -->
+    <section id="tab-blog" class="tab-panel hidden">
+      <div class="card rounded-lg p-8 text-center">
+        <span class="inline-block px-2.5 py-1 rounded text-[11px] font-semibold bg-[#2b7de9]/20 text-[#6ab0ff] mb-3">Coming Soon</span>
+        <h2 class="text-lg font-semibold text-white mb-2">Personal Health Journey &amp; Blog</h2>
+        <p class="text-sm text-[#9da5ab] max-w-md mx-auto">
+          Honest reflections, lessons learned, and simple experiments—each linked straight back to the PubMed studies behind them.
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 4: Recipes (Placeholder Shell) -->
+    <section id="tab-recipes" class="tab-panel hidden">
+      <div class="card rounded-lg p-8 text-center">
+        <span class="inline-block px-2.5 py-1 rounded text-[11px] font-semibold bg-[#2b7de9]/20 text-[#6ab0ff] mb-3">Coming Soon</span>
+        <h2 class="text-lg font-semibold text-white mb-2">Daily Recipes — What I Actually Eat</h2>
+        <p class="text-sm text-[#9da5ab] max-w-md mx-auto">
+          Simple, repeatable meals with rough prep times, basic macros, and zero complicated meal-prep fluff.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#2c3033] py-4 text-center text-xs text-[#9da5ab]">
+    OpenFit Science • Powered directly by PubMed (NCBI E-utilities)
+  </footer>
+
+  <script>
+    // --- Navigation Tabs ---
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle("hidden", panel.id !== `tab-${target}`);
+        });
+      });
+    });
+
+    // --- PubMed Search Logic ---
+    const form = document.getElementById("search-form");
+    const input = document.getElementById("query-input");
+    const sortSelect = document.getElementById("sort-select");
+    const typeSelect = document.getElementById("type-select");
+    const dateSelect = document.getElementById("date-select");
+    const humansCheck = document.getElementById("humans-check");
+    const freeCheck = document.getElementById("free-check");
+    const statusEl = document.getElementById("status");
+    const resultsList = document.getElementById("results-list");
+    const footerLink = document.getElementById("footer-link");
+
+    const BASE_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils";
+
+    function buildFullQuery(rawQuery) {
+      const parts = [`(${rawQuery})`];
+      if (typeSelect.value === "meta") {
+        parts.push("(meta-analysis[pt] OR systematic[sb])");
+      } else if (typeSelect.value === "rct") {
+        parts.push("randomized controlled trial[pt]");
+      }
+      if (humansCheck.checked) {
+        parts.push("humans[mh]");
+      }
+      if (freeCheck.checked) {
+        parts.push("free full text[sb]");
+      }
+      return parts.join(" AND ");
+    }
+
+    async function fetchAbstracts(idList) {
+      const abstractMap = {};
+      try {
+        const efetchUrl = `${BASE_URL}/efetch.fcgi?db=pubmed&id=${idList.join(",")}&retmode=xml`;
+        const res = await fetch(efetchUrl);
+        if (!res.ok) return abstractMap;
+        const xmlText = await res.text();
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(xmlText, "text/xml");
+        const articles = xmlDoc.querySelectorAll("PubmedArticle");
+
+        articles.forEach((art) => {
+          const pmid = art.querySelector("MedlineCitation > PMID")?.textContent?.trim();
+          if (!pmid) return;
+          const absTexts = art.querySelectorAll("Abstract > AbstractText");
+          if (!absTexts.length) return;
+
+          let conclusion = "";
+          let fullParts = [];
+          absTexts.forEach((node) => {
+            const label = (node.getAttribute("Label") || "").toUpperCase();
+            const text = node.textContent.trim();
+            if (label) {
+              fullParts.push(`<strong class="text-white">${label}:</strong> ${text}`);
+            } else {
+              fullParts.push(text);
+            }
+            if (!conclusion && (label.includes("CONCLUSION") || label.includes("INTERPRETATION"))) {
+              conclusion = text;
+            }
+          });
+
+          abstractMap[pmid] = {
+            conclusion: conclusion,
+            fullHtml: fullParts.join("<br><br>")
+          };
+        });
+      } catch (e) {
+        console.warn("Could not load abstracts:", e);
+      }
+      return abstractMap;
+    }
+
+    async function searchPubMed() {
+      const rawQuery = input.value.trim();
+      if (!rawQuery) return;
+
+      const fullTerm = buildFullQuery(rawQuery);
+      const sort = sortSelect.value;
+      const relDays = dateSelect.value;
+
+      statusEl.textContent = "Searching PubMed...";
+      resultsList.innerHTML = "";
+      footerLink.innerHTML = "";
+
+      try {
+        let searchUrl = `${BASE_URL}/esearch.fcgi?db=pubmed&term=${encodeURIComponent(fullTerm)}&retmode=json&retmax=5&sort=${encodeURIComponent(sort)}`;
+        if (relDays) {
+          searchUrl += `&datetype=pdat&reldate=${encodeURIComponent(relDays)}`;
+        }
+
+        const searchRes = await fetch(searchUrl);
+        if (!searchRes.ok) throw new Error("PubMed search request failed.");
+        const searchData = await searchRes.json();
+
+        const idList = searchData?.esearchresult?.idlist || [];
+        const totalCount = searchData?.esearchresult?.count || "0";
+
+        if (idList.length === 0) {
+          statusEl.textContent = `No articles matched "${rawQuery}" with those filters.`;
+          return;
+        }
+
+        const summaryUrl = `${BASE_URL}/esummary.fcgi?db=pubmed&id=${idList.join(",")}&retmode=json`;
+        const [summaryRes, abstractMap] = await Promise.all([
+          fetch(summaryUrl),
+          fetchAbstracts(idList)
+        ]);
+
+        if (!summaryRes.ok) throw new Error("PubMed summary request failed.");
+        const summaryData = await summaryRes.json();
+        const resultObj = summaryData?.result || {};
+
+        statusEl.textContent = `Top 5 of ${Number(totalCount).toLocaleString()} results:`;
+
+        idList.forEach((pmid) => {
+          const article = resultObj[pmid];
+          if (!article) return;
+
+          const li = document.createElement("li");
+          li.className = "card rounded-lg p-4 transition";
+
+          const link = document.createElement("a");
+          link.className = "block text-[#6ab0ff] hover:underline font-semibold text-sm mb-1";
+          link.href = `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = article.title || `PMID: ${pmid}`;
+
+          const firstAuthor = article.authors?.[0]?.name || "Unknown author";
+          const journal = article.source || "";
+          const pubDate = article.pubdate ? article.pubdate.split(" ")[0] : "";
+
+          const meta = document.createElement("div");
+          meta.className = "text-xs text-[#a6adb3] mb-2";
+          meta.textContent = `${firstAuthor} et al. • ${journal} (${pubDate})`;
+
+          li.appendChild(link);
+          li.appendChild(meta);
+
+          const absData = abstractMap[pmid];
+          if (absData && (absData.conclusion || absData.fullHtml)) {
+            const details = document.createElement("details");
+            details.className = "mt-2 text-xs text-[#cfd4d8]";
+
+            const summary = document.createElement("summary");
+            summary.className = "cursor-pointer text-[#4da3ff] hover:underline font-medium select-none";
+            summary.textContent = absData.conclusion ? "Read Abstract / Key Takeaway" : "Read Abstract";
+            details.appendChild(summary);
+
+            const body = document.createElement("div");
+            body.className = "mt-2 p-3 rounded bg-[#181a1b] border border-[#2c3033] leading-relaxed space-y-2";
+            if (absData.conclusion) {
+              body.innerHTML = `<div class="p-2 rounded bg-[#2b7de9]/15 border-l-2 border-[#4da3ff] text-[#e8e6e3]"><strong class="text-[#6ab0ff]">Authors' Conclusion:</strong> ${absData.conclusion}</div><div>${absData.fullHtml}</div>`;
+            } else {
+              body.innerHTML = absData.fullHtml;
+            }
+            details.appendChild(body);
+            li.appendChild(details);
+          }
+
+          resultsList.appendChild(li);
+        });
+
+        // Build matching web URL for "View all results on PubMed"
+        let webTerm = fullTerm;
+        if (relDays) {
+          const years = Math.round(Number(relDays) / 365);
+          webTerm += ` AND "last ${years} years"[dp]`;
+        }
+
+        const allLink = document.createElement("a");
+        allLink.href = `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(webTerm)}`;
+        allLink.target = "_blank";
+        allLink.rel = "noopener noreferrer";
+        allLink.className = "text-[#6ab0ff] hover:underline";
+        allLink.textContent = "View all results on PubMed →";
+        footerLink.appendChild(allLink);
+
+      } catch (err) {
+        statusEl.textContent = `Error: ${err.message}`;
+      }
+    }
+
+    // --- Event Listeners ---
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      searchPubMed();
+    });
+
+    [sortSelect, typeSelect, dateSelect, humansCheck, freeCheck].forEach((el) => {
+      el.addEventListener("change", () => {
+        if (input.value.trim()) {
+          searchPubMed();
+        }
+      });
+    });
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        input.value = btn.getAttribute("data-query");
+        searchPubMed();
+      });
+    });
+
+    // --- Auto-run search if opened from Chrome extension with URL parameters ---
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get("q");
+      if (!q) return;
+
+      input.value = q;
+      if (params.has("type")) typeSelect.value = params.get("type");
+      if (params.has("date")) dateSelect.value = params.get("date");
+      if (params.has("humans")) humansCheck.checked = params.get("humans") === "1";
+      if (params.has("free")) freeCheck.checked = params.get("free") === "1";
+
+      searchPubMed();
+    });
+  </script>
+</body>
+</html>
+```[cite: 3, 4, 5]
+
+<FollowUp label="Want me to give you the updated popup.js snippet with your new GitHub Pages URL?" query="Yes, give me the updated popup.js snippet pointing to [https://openfit-science.github.io/openfit-science/](https://openfit-science.github.io/openfit-science/) so I can connect the Chrome extension."/>
