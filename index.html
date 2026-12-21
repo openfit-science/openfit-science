@@ -70,6 +70,17 @@
 
     <!-- TAB 1: Research Finder (Active PubMed Engine) -->
     <section id="tab-research" class="tab-panel">
+      <!-- Contextual Back Button (shown only when arriving from Myth vs. Evidence) -->
+      <div id="back-banner" class="hidden mb-4">
+        <button
+          type="button"
+          id="back-to-myths-btn"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-[#222527] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff] transition"
+        >
+          ← Back to Myth vs. Evidence
+        </button>
+      </div>
+
       <div class="mb-5">
         <h2 class="text-lg font-semibold text-white mb-1">PubMed Research Finder</h2>
         <p class="text-sm text-[#9da5ab]">Search peer-reviewed studies directly without paywalls or fluff.</p>
@@ -220,21 +231,33 @@
   </footer>
 
   <script>
-    // --- Navigation Tabs ---
+    // --- Navigation Tabs & Contextual Back Button ---
     const tabBtns = document.querySelectorAll(".tab-btn");
     const tabPanels = document.querySelectorAll(".tab-panel");
+    const backBanner = document.getElementById("back-banner");
+    const backToMythsBtn = document.getElementById("back-to-myths-btn");
 
-    function switchTab(target) {
+    function switchTab(target, showBack = false) {
       tabBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-tab") === target));
       tabPanels.forEach((panel) => {
         panel.classList.toggle("hidden", panel.id !== `tab-${target}`);
       });
+      if (target === "research" && showBack) {
+        backBanner.classList.remove("hidden");
+      } else {
+        backBanner.classList.add("hidden");
+      }
     }
 
     tabBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        switchTab(btn.getAttribute("data-tab"));
+        switchTab(btn.getAttribute("data-tab"), false);
       });
+    });
+
+    backToMythsBtn.addEventListener("click", () => {
+      switchTab("myths", false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     // --- Curated 20-Topic Pool (4 original + 16 new) ---
@@ -282,6 +305,7 @@
         btn.className = "preset-btn px-2.5 py-1 rounded text-xs bg-[#222527] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff] transition";
         btn.textContent = topic.label;
         btn.addEventListener("click", () => {
+          backBanner.classList.add("hidden");
           input.value = topic.query;
           searchPubMed();
         });
@@ -372,7 +396,7 @@
         status: "Myth",
         myth: "Creatine causes kidney damage in healthy adults.",
         verdict: "Decades of research show creatine monohydrate at standard doses (3–5 g/day) is generally safe for healthy individuals.",
-        query: '("creatine" AND "kidney" OR "renal")'
+        query: '("creatine" AND ("kidney" OR "renal"))'
       },
       {
         category: "Supplements",
@@ -407,7 +431,7 @@
         status: "Supported",
         myth: "Cutting sleep short makes it harder to keep muscle while dieting.",
         verdict: "Evidence shows sleep restriction shifts weight loss away from fat and toward lean muscle tissue while increasing hunger.",
-        query: '("sleep restriction" OR "sleep deprivation") AND "fat loss" AND "lean mass"'
+        query: '("sleep restriction" OR "sleep deprivation" OR "sleep") AND ("weight loss" OR "fat loss" OR "body composition")'
       },
       {
         category: "Recovery",
@@ -491,7 +515,7 @@
         btn.className = "self-start text-xs font-medium text-[#6ab0ff] hover:underline";
         btn.textContent = "Check the studies →";
         btn.addEventListener("click", () => {
-          switchTab("research");
+          switchTab("research", true);
           input.value = item.query;
           searchPubMed();
           window.scrollTo({ top: 0, behavior: "smooth" });
