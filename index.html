@@ -700,6 +700,29 @@
     // --- Blog Entries (Add new posts right to the top of this array) ---
     const BLOG_POSTS = [
       {
+        title: "Christmas at the Gym",
+        date: "December 2026",
+        tag: "Day in the Life",
+        paragraphs: [
+          "If you don’t already know by now, I really hate missing time at the gym and skipping workouts. So holidays like Christmas can be a challenge as my gym, Planet Fitness, is closed on the 25th. Christmas falls on a Friday this year, which is my usual pull day. That left me with an interesting decision. The easiest thing would be just to skip a day and return on Saturday before I take my normal rest day on Sunday. But what do I skip exactly? Do I skip my pull day and return for my leg day on Saturday, or should I return to do my pull day one day late and skip legs this week? Of course I can just treat Christmas Day as my rest day, come back to do pull on Saturday and legs on Sunday. But that would mean eight consecutive days before my next rest day and having done that before, I can confirm that is a bit rough. I realize that all of this sounds a bit neurotic, but I’m also guessing that other gym goers can relate.",
+          "I decided on a novel compromise in that I decided to combine my push and pull days into a condensed upper body split on the 24th, not work out while the gym is closed on Christmas, return the next day for legs, and then close out the week with my usual rest day on Sunday. I picked six lifts for my condensed upper day:"
+        ],
+        listItems: [
+          "Seated chest press",
+          "Shoulder press",
+          "Seated dip (sitting straight up as a tricep exercise)",
+          "Lat pulldown",
+          "Close-grip row",
+          "Bicep curl"
+        ],
+        afterListParagraphs: [
+          "Planet Fitness has all of these machines in the same area, sort of grouped together as a circuit. The most convenient and efficient way to go about this modified day would be to just perform this circuit. For those of you familiar with Planet Fitness, these would be the dreaded purple machines. These are machines I almost never use and so I went into the day worried about how much of a good workout I could get. In my normal workouts, stability is key as I used to get injured quite often. And for whatever reason, working on the cables has proven to be the most stable and has helped me almost completely avoid injury. To my surprise, I was able to get in quite the effective workout as it was easy to lift heavy and go hard with each set. Most of the movements were quite stable, although my two least favorite were the lat pulldown and bicep curl machines.",
+          "Afterwards, I did my normal post push day cardio which is 20 minutes on the treadmill. It was a good day at the gym, all things considered. When I arrived at 6:00 AM, I thought I had made a mistake and that they were closed today as well since the place looked completely empty. Thank goodness the doors swung open and there were a few people scattered about. Shout out to them for being dedicated and also to the employees who had to work on Christmas Eve."
+        ],
+        researchLabel: "See the research behind this post →",
+        researchQuery: '("resistance training") AND ("machines" OR "free weights" OR "cables") AND "hypertrophy"'
+      },
+      {
         title: "My Story: Almost Over Before It Began",
         date: "December 2026",
         tag: "Personal Story",
@@ -767,11 +790,32 @@
 
         const body = document.createElement("div");
         body.className = "space-y-3 text-sm text-[#cfd4d8] leading-relaxed";
+
         post.paragraphs.forEach((text) => {
           const p = document.createElement("p");
           p.textContent = text;
           body.appendChild(p);
         });
+
+        if (post.listItems && post.listItems.length) {
+          const ol = document.createElement("ol");
+          ol.className = "list-decimal list-inside space-y-1 pl-2 text-[#e8e6e3]";
+          post.listItems.forEach((item) => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            ol.appendChild(li);
+          });
+          body.appendChild(ol);
+        }
+
+        if (post.afterListParagraphs && post.afterListParagraphs.length) {
+          post.afterListParagraphs.forEach((text) => {
+            const p = document.createElement("p");
+            p.textContent = text;
+            body.appendChild(p);
+          });
+        }
+
         article.appendChild(body);
 
         if (post.researchQuery) {
