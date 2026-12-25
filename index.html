@@ -258,13 +258,41 @@
       <div id="channels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </section>
 
-    <!-- TAB 4: Blog (Personal Health Journey) -->
+    <!-- TAB 4: Blog (Editorial Hub: Pinned Start Here + 2-Column Grid + Full Reader) -->
     <section id="tab-blog" class="tab-panel hidden">
       <div class="mb-5">
         <h2 class="text-lg font-semibold text-white mb-1">Personal Health Journey &amp; Blog</h2>
         <p class="text-sm text-[#9da5ab]">Honest reflections, lessons learned, and simple experiments—each linked straight back to the PubMed studies behind them.</p>
       </div>
-      <div id="blog-posts-container" class="space-y-4"></div>
+
+      <!-- Blog Hub View (Pinned Post + Filter Pills + 2-Column Grid) -->
+      <div id="blog-hub-view" class="space-y-5">
+        <div id="blog-pinned-container"></div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
+          <h3 class="text-sm font-semibold text-white">All Posts</h3>
+          <div id="blog-categories" class="flex flex-wrap gap-2">
+            <button type="button" data-bcat="All" class="filter-pill active px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] transition">All</button>
+            <button type="button" data-bcat="Training" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Training</button>
+            <button type="button" data-bcat="Day in the Life" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Day in the Life</button>
+            <button type="button" data-bcat="Personal Story" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Personal Story</button>
+          </div>
+        </div>
+
+        <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Blog Reader View (Single Full Post) -->
+      <div id="blog-reader-view" class="hidden space-y-4">
+        <button
+          type="button"
+          id="blog-back-btn"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-[#222527] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff] transition"
+        >
+          ← Back to All Posts
+        </button>
+        <div id="blog-reader-content"></div>
+      </div>
     </section>
 
     <!-- TAB 5: Recipes (Placeholder Shell) -->
@@ -697,12 +725,50 @@
       });
     });
 
-    // --- Blog Entries (Add new posts right to the top of this array) ---
+    // --- Blog Entries (Pinned "Start Here" + 2-Column Grid + Reader View) ---
     const BLOG_POSTS = [
       {
+        id: "why-openfit",
+        pinned: true,
+        title: "Why I Started OpenFit Science",
+        date: "December 2026",
+        tag: "Start Here • Pinned",
+        excerpt: "The story behind OpenFit Science, why information about fitness and health should be free like open source, and how I lost 80 lbs without buying a single program.",
+        paragraphs: [
+          "The use of the word “open” in my site actually comes from open source. While I’m no champion of the concept, I am typing this on my Linux laptop. Like most, I am a big fan of things that are free, but beyond that I believe that information should be free and readily available to all. This certainly applies to my own fitness journey as when I started there was a wealth of free information on multiple platforms. The most notable of these sources is of course PubMed, which is why this project of mine started with the Chrome extension that has hopefully brought you here. It is literally the world of all fitness, health, and medical studies at your fingertips at no cost. Hopefully I have been successful in packaging that in an easy-to-use format for all of you.",
+          "But of course there are so many more great sources of information. When I first started to prioritize my health, I weighed 260 pounds, smoked two packs per day, and was a heavy drinker. My doctor had told me also that I was a type 2 diabetic and that I needed to radically change my life. He wanted to put me on Ozempic right away, but I resisted. I mean no disrespect to anyone who does use this or any other GLP-1, but for me I thought I could do without it. So I became a keyboard warrior on not only the aforementioned PubMed, but also YouTube, where I found a treasure trove of content creators that served up great information. That was a bit over two years ago and since I have lost 80 pounds while completely cutting out both smoking and drinking. And I did this without buying a single program, cookbook, or hiring a personal trainer. I lift six days per week and have a varied cardio program, both of which I developed without any “professional” help.",
+          "Once again, I don’t mean to knock on anyone who offers such services. These are legitimate professions and I realize everyone needs to make money. But as the fitness industry grew in popularity I started to get bombarded with offers of coaching and it seemed as if everyone had a cookbook they were selling, some at ridiculous prices. There is a place and time for these services, but I didn’t feel as if it should be everyone’s place to be offering them. Using our extension and search feature demonstrates that all of the information is available for free and many will find, just as I did, that there are plenty of those who are willing to share information such as nutritious recipes in easy-to-understand formats.",
+          "Hopefully I can contribute to the spirit of open source as it pertains to fitness, nutrition, and overall health. My health journey will continue, and my hope is that this resource can document that process and help others do the same."
+        ],
+        researchLabel: "See the research behind this post →",
+        researchQuery: '("GLP-1" OR "semaglutide") AND "weight loss"'
+      },
+      {
+        id: "two-hard-sets",
+        pinned: false,
+        title: "How 2 Hard Sets Broke My Lifting Plateau",
+        date: "December 2026",
+        tag: "Training",
+        excerpt: "From 7 lb dumbbells to a 250 lb leg press—how dropping the extra volume and learning what training to failure actually feels like unlocked new PRs.",
+        paragraphs: [
+          "My lifting journey certainly had humble beginnings, all starting with a set of dumbbells and a $50 bench that I purchased from Amazon. I didn’t even realize the weight of the dumbbells I was using in the beginning, but looking back on it I think it was as light as 7 lbs. Recently I hit a personal record for my leg press at 250 lbs for 8 reps (I don’t do single rep PRs), and while this isn’t some astonishingly high number it does represent how far I’ve come. But the trajectory wasn’t linear and I hit my share of peaks and valleys along the way. In the beginning, it all seems almost easy as any lifting represents a substantial increase from what is basically nothing. So muscle gain can come quickly in the beginning, even if one were losing weight and in a caloric deficit as I was. But that sort of growth comes to an end for all of us and I found myself plateauing in my lifting journey without any real growth.",
+          "In the beginning, it seems as if weight is being added to your reps almost at every session. And that increase shows up in the mirror as well as the body can go through a significant transformation in a relatively short amount of time. But I soon noticed that the weights were staying the same. So I tried increasing the number of reps, which I was able to do with some ease. This phase of my lifting journey is a bit difficult to explain. I was doing as many as 12 reps per set at the time, and while that almost seemed easy, it still seemed impossible to move up in weight. I tried everything at the time to get me out of this funk. As usual, I watched a bunch of different social media videos, talked to some friends and for a while I even decreased the weight on my lifts and increased the reps doing as many as 14 on some exercises. It didn’t take too long to figure out that none of that was working.",
+          "Throughout this ordeal there was a term that I had heard on many occasions, but never really paid attention to — training to failure. At first I didn’t see the point as I thought it was perfectly fine that one should finish every workout comfortably. But as I kept hearing the term, I consciously tried to apply it to my training and increased the weights across the board of my lifts. Like many others, when I first started lifting I was doing as many as five sets per exercise. And before all the experimenting during the plateau, I settled on 3 sets of 12 reps for each exercise. If you had asked me at the time, I would have told you that I was going to at least near failure on every single one.",
+          "When I was in my phase of decreased weights and increased reps, something just didn’t seem right. I wasn’t seeing any results and was not able to get past this rut that I was experiencing. Then I remember seeing a video on TikTok in which the influencer said that the “optimal” rep range was to go as hard and heavy as possible for 6-8 reps for only 2 sets. As much as that one video has influenced me, I cannot for the life of me remember who it was. Nonetheless, something did finally click inside my mind and I concluded that perhaps I wasn’t training hard enough. So without worrying about falling short or how I would look failing, I decided I’m just going to increase the weight a drastic amount and just see how many reps I can do for 2 sets. It would be the understatement of the year to say how shocked I was at what I was able to lift. This is by no means a flex, but when my mind knew that 2 sets was all I had, something allowed my body to go further and beyond what it had previously.",
+          "In the end, I think that this was simply my brain and psychology catching up to what my body could actually accomplish. My training up to this point had obviously allowed my body to lift this heavy and hard, but my mind was just not aware of it yet. And this shift in my training allowed so many other things to fall into place as well. Just the shift in the amount of time allowed me to focus on my cardio as well and I’ve hit PRs not just in my lifts, but also in my VO2 max training and other aspects of my cardio health. And now I can do both in a timely fashion, not have to spend all day in the gym and be able to get home for other important facets of my life.",
+          "I think the biggest hurdle in coming to this realization though was the notion of failure. It seems so counterintuitive that one should do anything in life to failure. That is why it seemed more of a successful lift to do everything comfortably, rather than struggling at the end of every set. If one were playing basketball for instance, what would seem to be more of a successful victory, winning by 20+ points or barely squeaking by with 1 point? And I think this is a point missed by so many others in the gym. So when everyone else around you is comfortably finishing all of their sets and doing it with ease, it’s difficult to sit there and look like you’re struggling with every last movement. Whether we like to admit it or not, so much of the gym experience is appearance and how we come off to others. But even along those lines of vanity, my new training methods took me further in that I was able to develop more muscle and the growth was apparent to everyone else.",
+          "With a more proper understanding of failure in the context of lifting, I probably could go back to 3 sets and still achieve good results while maintaining this concept. But as previously stated, there are other considerations as well, namely of schedule and other exercises such as my cardio work. So in the end, this has proved to be the best method of training for me and not necessarily everyone. It’s just that this method has allowed me to truly lock in and unleash much more of my potential. If it can help someone else do the same, great! But everyone has their own path and personal journey to ultimately reach their own goals. Even my own goals and emphasis are constantly evolving. And just like my initial plateau led to an eventual shift in my training and mindset, I’m almost certain that more change is likely as my health journey continues forward."
+        ],
+        researchLabel: "See the research behind this post →",
+        researchQuery: '("muscular failure" OR "proximity to failure") AND "hypertrophy"'
+      },
+      {
+        id: "christmas-gym",
+        pinned: false,
         title: "Christmas at the Gym",
         date: "December 2026",
         tag: "Day in the Life",
+        excerpt: "Navigating holiday gym closures without skipping pull day or legs—and discovering the dreaded purple machines at Planet Fitness can actually pack a punch.",
         paragraphs: [
           "If you don’t already know by now, I really hate missing time at the gym and skipping workouts. So holidays like Christmas can be a challenge as my gym, Planet Fitness, is closed on the 25th. Christmas falls on a Friday this year, which is my usual pull day. That left me with an interesting decision. The easiest thing would be just to skip a day and return on Saturday before I take my normal rest day on Sunday. But what do I skip exactly? Do I skip my pull day and return for my leg day on Saturday, or should I return to do my pull day one day late and skip legs this week? Of course I can just treat Christmas Day as my rest day, come back to do pull on Saturday and legs on Sunday. But that would mean eight consecutive days before my next rest day and having done that before, I can confirm that is a bit rough. I realize that all of this sounds a bit neurotic, but I’m also guessing that other gym goers can relate.",
           "I decided on a novel compromise in that I decided to combine my push and pull days into a condensed upper body split on the 24th, not work out while the gym is closed on Christmas, return the next day for legs, and then close out the week with my usual rest day on Sunday. I picked six lifts for my condensed upper day:"
@@ -723,9 +789,12 @@
         researchQuery: '("resistance training") AND ("machines" OR "free weights" OR "cables") AND "hypertrophy"'
       },
       {
+        id: "almost-over",
+        pinned: false,
         title: "My Story: Almost Over Before It Began",
         date: "December 2026",
         tag: "Personal Story",
+        excerpt: "Reversing type 2 diabetes, surviving two heart attacks during a 4:30 AM lift, getting two stents, and why I refused to quit working out.",
         paragraphs: [
           "A little over two years ago from the time of this writing, I received the first real medical scare of my life. My doctor told me that I was a type 2 diabetic, put me on metformin, and also suggested that I start on a GLP-1. None of this should have surprised me, as at that time I was 260 lbs, was a heavy drinker, and smoked 2+ packs of cigarettes per day. Still, I was taken aback by the news and made some drastic changes going forward.",
           "While I agreed with my doctor on most matters, the only thing I did not do was go on Ozempic or any other weight loss drug. This isn’t meant as a knock on anyone who has or is taking a GLP-1, but for my own life I felt like it was cheating and I thought I could do without it. If there was ever a time to prove to myself and the world that I really was who I thought I was, this was it.",
@@ -738,107 +807,192 @@
         ],
         researchLabel: "See the research behind this post →",
         researchQuery: '("resistance training" OR "exercise") AND ("coronary artery disease" OR "cardiovascular")'
-      },
-      {
-        title: "Why I Started OpenFit Science",
-        date: "December 2026",
-        tag: "Welcome",
-        paragraphs: [
-          "The use of the word “open” in my site actually comes from open source. While I’m no champion of the concept, I am typing this on my Linux laptop. Like most, I am a big fan of things that are free, but beyond that I believe that information should be free and readily available to all. This certainly applies to my own fitness journey as when I started there was a wealth of free information on multiple platforms. The most notable of these sources is of course PubMed, which is why this project of mine started with the Chrome extension that has hopefully brought you here. It is literally the world of all fitness, health, and medical studies at your fingertips at no cost. Hopefully I have been successful in packaging that in an easy-to-use format for all of you.",
-          "But of course there are so many more great sources of information. When I first started to prioritize my health, I weighed 260 pounds, smoked two packs per day, and was a heavy drinker. My doctor had told me also that I was a type 2 diabetic and that I needed to radically change my life. He wanted to put me on Ozempic right away, but I resisted. I mean no disrespect to anyone who does use this or any other GLP-1, but for me I thought I could do without it. So I became a keyboard warrior on not only the aforementioned PubMed, but also YouTube, where I found a treasure trove of content creators that served up great information. That was a bit over two years ago and since I have lost 80 pounds while completely cutting out both smoking and drinking. And I did this without buying a single program, cookbook, or hiring a personal trainer. I lift six days per week and have a varied cardio program, both of which I developed without any “professional” help.",
-          "Once again, I don’t mean to knock on anyone who offers such services. These are legitimate professions and I realize everyone needs to make money. But as the fitness industry grew in popularity I started to get bombarded with offers of coaching and it seemed as if everyone had a cookbook they were selling, some at ridiculous prices. There is a place and time for these services, but I didn’t feel as if it should be everyone’s place to be offering them. Using our extension and search feature demonstrates that all of the information is available for free and many will find, just as I did, that there are plenty of those who are willing to share information such as nutritious recipes in easy-to-understand formats.",
-          "Hopefully I can contribute to the spirit of open source as it pertains to fitness, nutrition, and overall health. My health journey will continue, and my hope is that this resource can document that process and help others do the same."
-        ],
-        researchLabel: "See the research behind this post →",
-        researchQuery: '("GLP-1" OR "semaglutide") AND "weight loss"'
       }
     ];
 
-    const blogContainer = document.getElementById("blog-posts-container");
+    const blogHubView = document.getElementById("blog-hub-view");
+    const blogReaderView = document.getElementById("blog-reader-view");
+    const blogPinnedContainer = document.getElementById("blog-pinned-container");
+    const blogGrid = document.getElementById("blog-grid");
+    const blogReaderContent = document.getElementById("blog-reader-content");
+    const blogBackBtn = document.getElementById("blog-back-btn");
+    const blogCatBtns = document.querySelectorAll("#blog-categories .filter-pill");
+    let activeBlogCategory = "All";
 
-    function renderBlog() {
-      blogContainer.innerHTML = "";
-      BLOG_POSTS.forEach((post) => {
-        const article = document.createElement("article");
-        article.className = "card rounded-lg p-6 space-y-4 transition";
+    function openBlogPost(post) {
+      blogHubView.classList.add("hidden");
+      blogReaderView.classList.remove("hidden");
 
-        const header = document.createElement("div");
-        header.className = "space-y-1.5 border-b border-[#303437] pb-3";
+      const article = document.createElement("article");
+      article.className = "card rounded-lg p-6 space-y-4";
 
-        const metaRow = document.createElement("div");
-        metaRow.className = "flex items-center gap-2";
+      const header = document.createElement("div");
+      header.className = "space-y-1.5 border-b border-[#303437] pb-3";
 
-        if (post.tag) {
-          const badge = document.createElement("span");
-          badge.className = "px-2 py-0.5 rounded text-[11px] font-semibold bg-[#2b7de9]/20 text-[#6ab0ff]";
-          badge.textContent = post.tag;
-          metaRow.appendChild(badge);
-        }
+      const metaRow = document.createElement("div");
+      metaRow.className = "flex items-center gap-2";
 
-        const dateEl = document.createElement("span");
-        dateEl.className = "text-xs text-[#9da5ab]";
-        dateEl.textContent = post.date;
-        metaRow.appendChild(dateEl);
+      if (post.tag) {
+        const badge = document.createElement("span");
+        badge.className = "px-2 py-0.5 rounded text-[11px] font-semibold bg-[#2b7de9]/20 text-[#6ab0ff]";
+        badge.textContent = post.tag;
+        metaRow.appendChild(badge);
+      }
 
-        const title = document.createElement("h3");
-        title.className = "text-lg font-bold text-white";
-        title.textContent = post.title;
+      const dateEl = document.createElement("span");
+      dateEl.className = "text-xs text-[#9da5ab]";
+      dateEl.textContent = post.date;
+      metaRow.appendChild(dateEl);
 
-        header.appendChild(metaRow);
-        header.appendChild(title);
-        article.appendChild(header);
+      const title = document.createElement("h3");
+      title.className = "text-xl font-bold text-white";
+      title.textContent = post.title;
 
-        const body = document.createElement("div");
-        body.className = "space-y-3 text-sm text-[#cfd4d8] leading-relaxed";
+      header.appendChild(metaRow);
+      header.appendChild(title);
+      article.appendChild(header);
 
-        post.paragraphs.forEach((text) => {
+      const body = document.createElement("div");
+      body.className = "space-y-3 text-sm text-[#cfd4d8] leading-relaxed";
+
+      post.paragraphs.forEach((text) => {
+        const p = document.createElement("p");
+        p.textContent = text;
+        body.appendChild(p);
+      });
+
+      if (post.listItems && post.listItems.length) {
+        const ol = document.createElement("ol");
+        ol.className = "list-decimal list-inside space-y-1 pl-2 text-[#e8e6e3]";
+        post.listItems.forEach((item) => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          ol.appendChild(li);
+        });
+        body.appendChild(ol);
+      }
+
+      if (post.afterListParagraphs && post.afterListParagraphs.length) {
+        post.afterListParagraphs.forEach((text) => {
           const p = document.createElement("p");
           p.textContent = text;
           body.appendChild(p);
         });
+      }
 
-        if (post.listItems && post.listItems.length) {
-          const ol = document.createElement("ol");
-          ol.className = "list-decimal list-inside space-y-1 pl-2 text-[#e8e6e3]";
-          post.listItems.forEach((item) => {
-            const li = document.createElement("li");
-            li.textContent = item;
-            ol.appendChild(li);
-          });
-          body.appendChild(ol);
-        }
+      article.appendChild(body);
 
-        if (post.afterListParagraphs && post.afterListParagraphs.length) {
-          post.afterListParagraphs.forEach((text) => {
-            const p = document.createElement("p");
-            p.textContent = text;
-            body.appendChild(p);
-          });
-        }
+      if (post.researchQuery) {
+        const footer = document.createElement("div");
+        footer.className = "pt-3 border-t border-[#303437]";
 
-        article.appendChild(body);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "text-xs font-medium text-[#6ab0ff] hover:underline";
+        btn.textContent = post.researchLabel || "See the research behind this post →";
+        btn.addEventListener("click", () => {
+          switchTab("research", "blog");
+          input.value = post.researchQuery;
+          searchPubMed();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        footer.appendChild(btn);
+        article.appendChild(footer);
+      }
 
-        if (post.researchQuery) {
-          const footer = document.createElement("div");
-          footer.className = "pt-2 border-t border-[#303437]";
+      blogReaderContent.innerHTML = "";
+      blogReaderContent.appendChild(article);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "text-xs font-medium text-[#6ab0ff] hover:underline";
-          btn.textContent = post.researchLabel || "See the research behind this post →";
-          btn.addEventListener("click", () => {
-            switchTab("research", "blog");
-            input.value = post.researchQuery;
-            searchPubMed();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          });
-          footer.appendChild(btn);
-          article.appendChild(footer);
-        }
+    function renderBlog() {
+      blogHubView.classList.remove("hidden");
+      blogReaderView.classList.add("hidden");
 
-        blogContainer.appendChild(article);
+      const pinned = BLOG_POSTS.find((p) => p.pinned);
+      blogPinnedContainer.innerHTML = "";
+      if (pinned) {
+        const banner = document.createElement("div");
+        banner.className = "rounded-lg p-5 bg-[#222527] border border-[#2b7de9]/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4";
+        banner.innerHTML = `
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#2b7de9]/25 text-[#6ab0ff]">${pinned.tag}</span>
+              <span class="text-xs text-[#9da5ab]">${pinned.date}</span>
+            </div>
+            <h3 class="text-base font-bold text-white">${pinned.title}</h3>
+            <p class="text-xs text-[#cfd4d8] leading-relaxed max-w-2xl">${pinned.excerpt}</p>
+          </div>
+          <button type="button" class="btn-primary shrink-0 px-4 py-2 rounded-md text-xs font-semibold transition">Read Full Story →</button>
+        `;
+        banner.querySelector("button").addEventListener("click", () => openBlogPost(pinned));
+        blogPinnedContainer.appendChild(banner);
+      }
+
+      const regularPosts = BLOG_POSTS.filter((p) => !p.pinned);
+      const filtered = activeBlogCategory === "All"
+        ? regularPosts
+        : regularPosts.filter((p) => p.tag === activeBlogCategory);
+
+      blogGrid.innerHTML = "";
+      filtered.forEach((post) => {
+        const card = document.createElement("div");
+        card.className = "card rounded-lg p-4 flex flex-col justify-between gap-3 transition";
+
+        const top = document.createElement("div");
+        top.className = "space-y-2";
+
+        const metaRow = document.createElement("div");
+        metaRow.className = "flex items-center justify-between gap-2";
+
+        const badge = document.createElement("span");
+        badge.className = "px-2 py-0.5 rounded text-[11px] font-semibold bg-[#2b7de9]/20 text-[#6ab0ff]";
+        badge.textContent = post.tag;
+
+        const dateEl = document.createElement("span");
+        dateEl.className = "text-[11px] text-[#9da5ab]";
+        dateEl.textContent = post.date;
+
+        metaRow.appendChild(badge);
+        metaRow.appendChild(dateEl);
+
+        const title = document.createElement("h3");
+        title.className = "text-sm font-bold text-white leading-snug";
+        title.textContent = post.title;
+
+        const excerpt = document.createElement("p");
+        excerpt.className = "text-xs text-[#cfd4d8] leading-relaxed";
+        excerpt.textContent = post.excerpt;
+
+        top.appendChild(metaRow);
+        top.appendChild(title);
+        top.appendChild(excerpt);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "self-start text-xs font-medium text-[#6ab0ff] hover:underline";
+        btn.textContent = "Read Post →";
+        btn.addEventListener("click", () => openBlogPost(post));
+
+        card.appendChild(top);
+        card.appendChild(btn);
+        blogGrid.appendChild(card);
       });
     }
+
+    blogBackBtn.addEventListener("click", () => {
+      blogReaderView.classList.add("hidden");
+      blogHubView.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    blogCatBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeBlogCategory = btn.getAttribute("data-bcat");
+        blogCatBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        renderBlog();
+      });
+    });
 
     // --- PubMed Search Logic ---
     const form = document.getElementById("search-form");
