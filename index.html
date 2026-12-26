@@ -70,7 +70,7 @@
 
     <!-- TAB 1: Research Finder (Active PubMed Engine) -->
     <section id="tab-research" class="tab-panel">
-      <!-- Contextual Back Button (shown only when arriving from Myth vs. Evidence or Blog) -->
+      <!-- Contextual Back Button (shown only when arriving from Myth vs. Evidence, Blog, or Recipes) -->
       <div id="back-banner" class="hidden mb-4">
         <button
           type="button"
@@ -296,14 +296,38 @@
       </div>
     </section>
 
-    <!-- TAB 5: Recipes (Placeholder Shell) -->
+    <!-- TAB 5: Daily Recipes (Editorial Hub: Filter Pills + 2-Column Grid + Full Reader) -->
     <section id="tab-recipes" class="tab-panel hidden">
-      <div class="card rounded-lg p-8 text-center">
-        <span class="inline-block px-2.5 py-1 rounded text-[11px] font-semibold bg-[#2b7de9]/20 text-[#6ab0ff] mb-3">Coming Soon</span>
-        <h2 class="text-lg font-semibold text-white mb-2">Daily Recipes — What I Actually Eat</h2>
-        <p class="text-sm text-[#9da5ab] max-w-md mx-auto">
-          Simple, repeatable meals with rough prep times, basic macros, and zero complicated meal-prep fluff.
-        </p>
+      <div class="mb-5">
+        <h2 class="text-lg font-semibold text-white mb-1">Daily Recipes — What I Actually Eat</h2>
+        <p class="text-sm text-[#9da5ab]">Simple, repeatable meals with rough prep times, basic macros, and zero complicated meal-prep fluff.</p>
+      </div>
+
+      <!-- Recipes Hub View -->
+      <div id="recipes-hub-view" class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <h3 class="text-sm font-semibold text-white">All Recipes (5)</h3>
+          <div id="recipe-categories" class="flex flex-wrap gap-2">
+            <button type="button" data-rcat="All" class="filter-pill active px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] transition">All</button>
+            <button type="button" data-rcat="Breakfast" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Breakfast</button>
+            <button type="button" data-rcat="Dessert / Snack" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Dessert / Snack</button>
+            <button type="button" data-rcat="Sauces & Dressings" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Sauces &amp; Dressings</button>
+          </div>
+        </div>
+
+        <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Recipe Reader View -->
+      <div id="recipe-reader-view" class="hidden space-y-4">
+        <button
+          type="button"
+          id="recipe-back-btn"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-[#222527] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff] transition"
+        >
+          ← Back to All Recipes
+        </button>
+        <div id="recipe-reader-content"></div>
       </div>
     </section>
 
@@ -330,7 +354,8 @@
         returnTab = showBackFrom;
         const labels = {
           myths: "← Back to Myth vs. Evidence",
-          blog: "← Back to Blog"
+          blog: "← Back to Blog",
+          recipes: "← Back to Recipes"
         };
         backToOriginBtn.textContent = labels[showBackFrom] || "← Back";
         backBanner.classList.remove("hidden");
@@ -1065,6 +1090,266 @@
       });
     });
 
+    // --- Recipes Data & Renderer ---
+    const RECIPES = [
+      {
+        id: "og-overnight-oats",
+        title: "OG Overnight Oats",
+        category: "Breakfast",
+        meta: "Prep: 5 mins | Chill: Overnight (6–8 hrs) | Servings: 1",
+        macros: "~495 kcal • ~45g Protein • ~48g Carbs • ~13g Fat",
+        intro: "One simple recipe to change your life. This is the OG overnight oats that helped me lose 80+ lbs, reverse my diabetes and lower my cholesterol.",
+        ingredients: [
+          "1/2 cup rolled oats",
+          "2 tbsp chia seeds",
+          "1 scoop vanilla protein powder",
+          "1/2 cup nonfat Greek yogurt",
+          "1/3 cup unsweetened almond milk",
+          "1 tsp vanilla extract",
+          "1/3 cup frozen blueberries"
+        ],
+        steps: [
+          "Dry ingredients first: Combine the rolled oats, chia seeds, and vanilla protein powder in a jar or container.",
+          "Add wet ingredients: Stir in the nonfat Greek yogurt, unsweetened almond milk, and vanilla extract. Mix thoroughly.",
+          "Refrigerate overnight: Top with the frozen blueberries (see Pro Tip) and refrigerate for 6–8 hours to set."
+        ],
+        tipLabel: "Pro Tip",
+        tip: "Place the frozen blueberries on top without mixing them in. As they thaw overnight, they bleed naturally into the oats and form a rich fruit syrup layer.",
+        researchLabel: "See research on oats & cholesterol →",
+        researchQuery: '("oats" OR "beta-glucan") AND "LDL cholesterol"'
+      },
+      {
+        id: "banana-cream-pie-yogurt-bowl",
+        title: "Banana Cream Pie Greek Yogurt Bowl",
+        category: "Dessert / Snack",
+        meta: "Prep: 3 mins | Servings: 1",
+        macros: "~181 kcal • 12.1g Protein • 28.7g Net Carbs • 4g Fiber • 1g Fat",
+        intro: "For those that don't want to put protein powder into every yogurt bowl, this delicious recipe will soon be your favorite sweet treat.",
+        ingredients: [
+          "1/2 medium banana (~59g, peeled)",
+          "1/2 tbsp sugar-free vanilla Jell-O pudding mix (~4.5g)",
+          "1/2 tbsp Swerve brown sugar replacement",
+          "1/2 tsp ground cinnamon",
+          "100g plain nonfat Greek yogurt",
+          "1/3 cup frozen blueberries (~48g)",
+          "1/4 batch air-fried cinnamon oat granola (~5g oats)",
+          "1 tbsp sugar-free maple syrup"
+        ],
+        steps: [
+          "Make the Pudding Base: Mash the banana in a bowl until smooth, then stir in the sugar-free vanilla pudding mix, Swerve brown sugar, and cinnamon until thickened.",
+          "Fold into Yogurt: Gently fold the spiced banana mixture into the Greek yogurt until creamy and evenly combined.",
+          "Top & Serve: Top with frozen blueberries and toasted oat granola, then finish with a drizzle of sugar-free maple syrup."
+        ],
+        tipLabel: "Protein Boost Option",
+        tip: "Fold in 1/2 scoop of vanilla whey alongside the pudding mix to bring the bowl to ~241 kcal and 24.6g protein.",
+        researchLabel: "See research on protein & satiety →",
+        researchQuery: '("Greek yogurt" OR "dairy protein") AND "satiety"'
+      },
+      {
+        id: "creamy-honey-mustard",
+        title: "Creamy Honey Mustard Dressing",
+        category: "Sauces & Dressings",
+        meta: "Prep: 1 min | Yield: 1 Serving (~3 tbsp)",
+        macros: "~45 kcal • <0.5g Protein • ~3g Carbs • 3.5g Fat",
+        intro: "Delicious and low calorie sauces are the key to remaining consistent in a caloric deficit. Use this creamy sauce to top not only your favorite sides and finger foods, but also salads, coleslaw and broccoli.",
+        ingredients: [
+          "1 tbsp (15g) light mayonnaise",
+          "1 tbsp (15g) yellow mustard",
+          "1 tbsp (15ml) sugar-free maple syrup",
+          "1 tsp (5ml) Korean apple rice vinegar",
+          "1/4 tsp onion powder",
+          "Pinch each of salt & black pepper"
+        ],
+        steps: [
+          "Combine Base: In a small bowl or ramekin, add the light mayonnaise, yellow mustard, and sugar-free maple syrup.",
+          "Add Acid & Seasoning: Add Korean apple rice vinegar, onion powder, and a small pinch of salt and black pepper.",
+          "Whisk: Whisk vigorously with a small fork until silky, smooth, and fully emulsified.",
+          "Serve: Toss directly over mixed greens or drizzle over salads."
+        ],
+        tipLabel: "Chicken Dipping Sauce Variation",
+        tip: "To turn this into a thick, clingy dipping sauce for chicken tenders or sliced breast, increase the light mayonnaise to 1.5 tbsp (+18 kcal, +1.75g fat → Dip total: ~63 kcal).",
+        researchLabel: "See research on caloric deficit adherence →",
+        researchQuery: '("dietary adherence" OR "caloric restriction") AND "weight loss"'
+      },
+      {
+        id: "curried-egg-white-bites",
+        title: "Curried Egg White Bites",
+        category: "Breakfast",
+        meta: "Air Fryer: 14 mins @ 345°F | Yield: 7 bites (1 silicone mold)",
+        macros: "Per bite: 32 kcal • 4.8g P • 0.9g C • 0.9g F  |  Full batch: 226 kcal • 33.7g P",
+        intro: "Why pay through the nose at Starbucks when you can make a healthier version of these delicious breakfast bites at home? Fast, quick and easy right out of your air fryer.",
+        ingredients: [
+          "1 cup (8 oz) liquid egg whites",
+          "1/2 tsp curry powder",
+          "1/4 cup shredded part-skim mozzarella",
+          "1/4 cup chopped mini sweet peppers (red & yellow)",
+          "Salt & black pepper, to taste",
+          "Nonstick cooking spray"
+        ],
+        steps: [
+          "Prep Mold: Lightly spray a silicone egg-bite mold with nonstick spray.",
+          "Add Mix-Ins: Divide the chopped peppers and a pinch of shredded mozzarella among the cups.",
+          "Whisk & Fill: Whisk liquid egg whites with curry powder, salt, and pepper. Fill each cup about 3/4 full.",
+          "Air Fry: Air fry uncovered at 345°F for 14 minutes, until just set.",
+          "Rest & Release: Let rest in the mold for 3–5 minutes, then gently release. (Optional: air fry bites directly in the basket 2–3 minutes at 350°F for firmer bottoms.)"
+        ],
+        tipLabel: "Storage & Reheat",
+        tip: "Refrigerate up to 4 days. Enjoy cold, or reheat 20–30 seconds in the microwave or 2–3 minutes in the air fryer at 325–350°F.",
+        researchLabel: "See research on egg whites & muscle →",
+        researchQuery: '("egg white" OR "egg protein") AND "muscle protein synthesis"'
+      },
+      {
+        id: "high-protein-pancakes",
+        title: "High-Protein Pancakes",
+        category: "Breakfast",
+        meta: "Cook: ~6 mins | Yield: 6 pancakes (2 servings of 3)",
+        macros: "Per serving (3 pancakes + syrup): ~231 kcal • ~20.4g Protein • ~30g Carbs • ~1.5g Fat",
+        intro: "We might as well just call these pancakes because they're that good! This delicious recipe will be the star of your breakfast table.",
+        ingredients: [
+          "1 medium banana (~118g)",
+          "2/3 cup liquid egg whites (~160g)",
+          "5/8 cup rolled oats (~55g)",
+          "1 scoop (30g) whey isolate",
+          "1/2 tsp baking powder",
+          "Optional: Sugar-free syrup (~15 kcal per serving)"
+        ],
+        steps: [
+          "Blend Batter: Blend the banana, liquid egg whites, rolled oats, whey isolate, and baking powder until completely smooth.",
+          "Preheat Skillet: Heat a nonstick skillet over medium heat.",
+          "Cook Pancakes: Pour batter to form 6 small pancakes. Cook 2–3 minutes per side until golden.",
+          "Serve: Plate 3 pancakes per serving and top with sugar-free syrup if desired."
+        ],
+        tipLabel: "Fiber Note",
+        tip: "Each serving of 3 pancakes provides ~3.6g of dietary fiber (~27g net carbs).",
+        researchLabel: "See research on whey protein & breakfast →",
+        researchQuery: '("whey protein" AND "breakfast") AND "satiety"'
+      }
+    ];
+
+    const recipesHubView = document.getElementById("recipes-hub-view");
+    const recipeReaderView = document.getElementById("recipe-reader-view");
+    const recipesGrid = document.getElementById("recipes-grid");
+    const recipeReaderContent = document.getElementById("recipe-reader-content");
+    const recipeBackBtn = document.getElementById("recipe-back-btn");
+    const recipeCatBtns = document.querySelectorAll("#recipe-categories .filter-pill");
+    let activeRecipeCategory = "All";
+
+    function openRecipe(r) {
+      recipesHubView.classList.add("hidden");
+      recipeReaderView.classList.remove("hidden");
+
+      const article = document.createElement("article");
+      article.className = "card rounded-lg p-6 space-y-5";
+
+      const header = document.createElement("div");
+      header.className = "space-y-2 border-b border-[#303437] pb-4";
+      header.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#2b7de9]/20 text-[#6ab0ff]">${r.category}</span>
+          <span class="text-xs text-[#9da5ab]">${r.meta}</span>
+        </div>
+        <h3 class="text-xl font-bold text-white">${r.title}</h3>
+        <p class="text-sm text-[#cfd4d8] leading-relaxed">${r.intro}</p>
+        <div class="inline-block mt-1 px-3 py-1.5 rounded bg-[#181a1b] border border-[#303437] text-xs font-semibold text-[#6ab0ff]">
+          ${r.macros}
+        </div>
+      `;
+      article.appendChild(header);
+
+      const body = document.createElement("div");
+      body.className = "space-y-4 text-sm text-[#cfd4d8]";
+      body.innerHTML = `
+        <div>
+          <h4 class="text-xs font-semibold text-white uppercase tracking-wide mb-2">Ingredients</h4>
+          <ul class="list-disc list-inside space-y-1 text-sm text-[#cfd4d8]">
+            ${r.ingredients.map((i) => `<li>${i}</li>`).join("")}
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold text-white uppercase tracking-wide mb-2">Instructions</h4>
+          <ol class="list-decimal list-inside space-y-2 text-sm text-[#cfd4d8]">
+            ${r.steps.map((s) => `<li>${s}</li>`).join("")}
+          </ol>
+        </div>
+        <div class="p-3 rounded bg-[#2b7de9]/15 border-l-2 border-[#4da3ff] text-xs text-[#e8e6e3] leading-relaxed">
+          <strong class="text-[#6ab0ff]">${r.tipLabel || "Tip"}:</strong> ${r.tip}
+        </div>
+      `;
+      article.appendChild(body);
+
+      if (r.researchQuery) {
+        const footer = document.createElement("div");
+        footer.className = "pt-3 border-t border-[#303437]";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "text-xs font-medium text-[#6ab0ff] hover:underline";
+        btn.textContent = r.researchLabel || "See related research →";
+        btn.addEventListener("click", () => {
+          switchTab("research", "recipes");
+          input.value = r.researchQuery;
+          searchPubMed();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        footer.appendChild(btn);
+        article.appendChild(footer);
+      }
+
+      recipeReaderContent.innerHTML = "";
+      recipeReaderContent.appendChild(article);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderRecipes() {
+      recipesHubView.classList.remove("hidden");
+      recipeReaderView.classList.add("hidden");
+
+      const filtered = activeRecipeCategory === "All"
+        ? RECIPES
+        : RECIPES.filter((r) => r.category === activeRecipeCategory);
+
+      recipesGrid.innerHTML = "";
+      filtered.forEach((r) => {
+        const card = document.createElement("div");
+        card.className = "card rounded-lg p-4 flex flex-col justify-between gap-3 transition";
+
+        const top = document.createElement("div");
+        top.className = "space-y-2";
+        top.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#2b7de9]/20 text-[#6ab0ff]">${r.category}</span>
+            <span class="text-[11px] text-[#9da5ab] truncate max-w-[160px]">${r.meta.split("|")[0].trim()}</span>
+          </div>
+          <h3 class="text-sm font-bold text-white leading-snug">${r.title}</h3>
+          <p class="text-xs text-[#cfd4d8] leading-relaxed">${r.intro}</p>
+          <div class="text-[11px] font-medium text-[#6ab0ff] pt-1">${r.macros.split("|")[0].trim()}</div>
+        `;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "self-start text-xs font-medium text-[#6ab0ff] hover:underline";
+        btn.textContent = "View Recipe →";
+        btn.addEventListener("click", () => openRecipe(r));
+
+        card.appendChild(top);
+        card.appendChild(btn);
+        recipesGrid.appendChild(card);
+      });
+    }
+
+    recipeBackBtn.addEventListener("click", () => {
+      recipeReaderView.classList.add("hidden");
+      recipesHubView.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    recipeCatBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeRecipeCategory = btn.getAttribute("data-rcat");
+        recipeCatBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        renderRecipes();
+      });
+    });
+
     // --- PubMed Search Logic ---
     const form = document.getElementById("search-form");
     const input = document.getElementById("query-input");
@@ -1262,12 +1547,13 @@
       });
     });
 
-    // --- Initialize rotated topics, myths, channels, blog & URL parameters ---
+    // --- Initialize all tabs & URL parameters ---
     window.addEventListener("DOMContentLoaded", () => {
       showRotatedPresets();
       renderMyths();
       renderChannels();
       renderBlog();
+      renderRecipes();
 
       const params = new URLSearchParams(window.location.search);
       const q = params.get("q");
@@ -1284,4 +1570,4 @@
   </script>
 </body>
 </html>
-```[cite: 4, 5]
+```[cite: 3, 4]
