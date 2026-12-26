@@ -697,7 +697,7 @@
       });
     });
 
-    // --- Blog Entries (Add new posts right to the top of this array) ---
+    // --- Blog Entries (Pinned posts automatically float to the top) ---
     const BLOG_POSTS = [
       {
         title: "You Don't Have to Like Oatmeal, Just Don't Say It's Unhealthy",
@@ -797,6 +797,7 @@
         title: "Why I Started OpenFit Science",
         date: "December 2026",
         tag: "Welcome",
+        pinned: true,
         paragraphs: [
           "The use of the word “open” in my site actually comes from open source. While I’m no champion of the concept, I am typing this on my Linux laptop. Like most, I am a big fan of things that are free, but beyond that I believe that information should be free and readily available to all. This certainly applies to my own fitness journey as when I started there was a wealth of free information on multiple platforms. The most notable of these sources is of course PubMed, which is why this project of mine started with the Chrome extension that has hopefully brought you here. It is literally the world of all fitness, health, and medical studies at your fingertips at no cost. Hopefully I have been successful in packaging that in an easy-to-use format for all of you.",
           "But of course there are so many more great sources of information. When I first started to prioritize my health, I weighed 260 pounds, smoked two packs per day, and was a heavy drinker. My doctor had told me also that I was a type 2 diabetic and that I needed to radically change my life. He wanted to put me on Ozempic right away, but I resisted. I mean no disrespect to anyone who does use this or any other GLP-1, but for me I thought I could do without it. So I became a keyboard warrior on not only the aforementioned PubMed, but also YouTube, where I found a treasure trove of content creators that served up great information. That was a bit over two years ago and since I have lost 80 pounds while completely cutting out both smoking and drinking. And I did this without buying a single program, cookbook, or hiring a personal trainer. I lift six days per week and have a varied cardio program, both of which I developed without any “professional” help.",
@@ -812,15 +813,26 @@
 
     function renderBlog() {
       blogContainer.innerHTML = "";
-      BLOG_POSTS.forEach((post) => {
+      const orderedPosts = [...BLOG_POSTS].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+      orderedPosts.forEach((post) => {
         const article = document.createElement("article");
-        article.className = "card rounded-lg p-6 space-y-4 transition";
+        article.className = post.pinned
+          ? "card rounded-lg p-6 space-y-4 transition border-l-4 border-l-[#4da3ff]"
+          : "card rounded-lg p-6 space-y-4 transition";
 
         const header = document.createElement("div");
         header.className = "space-y-1.5 border-b border-[#303437] pb-3";
 
         const metaRow = document.createElement("div");
-        metaRow.className = "flex items-center gap-2";
+        metaRow.className = "flex flex-wrap items-center gap-2";
+
+        if (post.pinned) {
+          const pinBadge = document.createElement("span");
+          pinBadge.className = "px-2 py-0.5 rounded text-[11px] font-semibold bg-[#4da3ff]/20 text-[#6ab0ff] border border-[#4da3ff]/40";
+          pinBadge.textContent = "📌 Start Here • Pinned";
+          metaRow.appendChild(pinBadge);
+        }
 
         if (post.tag) {
           const badge = document.createElement("span");
