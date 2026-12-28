@@ -613,7 +613,93 @@
 
         const title = document.createElement("h3");
         title.className = "text-sm font-semibold text-white leading-snug";
-        title.textContent = `“${item.myth}”`;  const verdict = document.createElement("p"); verdict.className = "text-xs text-[#cfd4d8] leading-relaxed"; verdict.textContent = item.verdict;  top.appendChild(metaRow); top.appendChild(title); top.appendChild(verdict);  const btn = document.createElement("button"); btn.type = "button"; btn.className = "self-start text-xs font-medium text-[#6ab0ff] hover:underline"; btn.textContent = "Check the studies →"; btn.addEventListener("click", () => { switchTab("research", "myths"); input.value = item.query; searchPubMed(); window.scrollTo({ top: 0, behavior: "smooth" }); });  card.appendChild(top); card.appendChild(btn); mythsGrid.appendChild(card); }); }  mythCatBtns.forEach((btn) => { btn.addEventListener("click", () => { activeMythCategory = btn.getAttribute("data-cat"); mythCatBtns.forEach((b) => b.classList.toggle("active", b === btn)); mythOffset = 0; renderMyths(); }); });  shuffleMythsBtn.addEventListener("click", () => { showAllMyths = false; mythOffset += MYTHS_PER_VIEW; renderMyths(); });  toggleAllMythsBtn.addEventListener("click", () => { showAllMyths = !showAllMyths; renderMyths(); });  // --- Video Library & Smart YouTube Search --- const CREATORS_ROSTER = [ { name: "Dr. Layne Norton", handle: "@biolayne1", focus: "Nutrition & Myth-Busting" }, { name: "Jeff Nippard", handle: "@JeffNippard", focus: "Science-Based Lifting" }, { name: "The Jeff Nippard Podcast", handle: "@TheJeffNippardPodcast", focus: "Deep-Dive Science Podcasts" }, { name: "Jeremy Ethier", handle: "@JeremyEthier", focus: "Visual Tutorials & Beginner Guides" }, { name: "Sean Nalewanyj", handle: "@Sean_Nalewanyj", focus: "No-BS Lifting & Fat Loss" }, { name: "Noel Deyzel", handle: "@NoelDeyzel", focus: "Encouraging, Practical Advice" }, { name: "LeanBeefPatty", handle: "@theleanbeefpatty", focus: "Approachable Workouts & Form" }, { name: "Chris Bumstead", handle: "@ChrisBumstead", focus: "Hypertrophy & Training Intensity" }, { name: "Sam Sulek", handle: "@sam_sulek", focus: "Straightforward Training Vlogs" }, { name: "Kiana Docherty", handle: "@KianaDocherty", focus: "Nutrition Psychology & Habits" }, { name: "Will Tennyson", handle: "@WillTennyson", focus: "Relatable Fitness & Food" } ];  const ALL_CREATOR_NAMES = [ "Layne Norton", "Jeff Nippard", "Jeremy Ethier", "Sean Nalewanyj", "Noel Deyzel", "LeanBeefPatty", "Chris Bumstead", "Sam Sulek", "Kiana Docherty", "Will Tennyson" ];  const channelsGrid = document.getElementById("channels-grid"); const ytForm = document.getElementById("yt-search-form"); const ytInput = document.getElementById("yt-query-input"); const ytCreatorSelect = document.getElementById("yt-creator-select"); const ytFormatSelect = document.getElementById("yt-format-select"); const ytPresetBtns = document.querySelectorAll(".yt-preset");  function renderChannels() { channelsGrid.innerHTML = ""; CREATORS_ROSTER.forEach((creator) => { const a = document.createElement("a"); a.href = `https://www.youtube.com/${creator.handle}`;
+        title.textContent = `“${item.myth}”`;
+
+        const verdict = document.createElement("p");
+        verdict.className = "text-xs text-[#cfd4d8] leading-relaxed";
+        verdict.textContent = item.verdict;
+
+        top.appendChild(metaRow);
+        top.appendChild(title);
+        top.appendChild(verdict);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "self-start text-xs font-medium text-[#6ab0ff] hover:underline";
+        btn.textContent = "Check the studies →";
+        btn.addEventListener("click", () => {
+          switchTab("research", "myths");
+          input.value = item.query;
+          searchPubMed();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        card.appendChild(top);
+        card.appendChild(btn);
+        mythsGrid.appendChild(card);
+      });
+    }
+
+    mythCatBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeMythCategory = btn.getAttribute("data-cat");
+        mythCatBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        mythOffset = 0;
+        renderMyths();
+      });
+    });
+
+    shuffleMythsBtn.addEventListener("click", () => {
+      showAllMyths = false;
+      mythOffset += MYTHS_PER_VIEW;
+      renderMyths();
+    });
+
+    toggleAllMythsBtn.addEventListener("click", () => {
+      showAllMyths = !showAllMyths;
+      renderMyths();
+    });
+
+    // --- Video Library & Smart YouTube Search ---
+    const CREATORS_ROSTER = [
+      { name: "Dr. Layne Norton", handle: "@biolayne1", focus: "Nutrition & Myth-Busting" },
+      { name: "Jeff Nippard", handle: "@JeffNippard", focus: "Science-Based Lifting" },
+      { name: "The Jeff Nippard Podcast", handle: "@TheJeffNippardPodcast", focus: "Deep-Dive Science Podcasts" },
+      { name: "Jeremy Ethier", handle: "@JeremyEthier", focus: "Visual Tutorials & Beginner Guides" },
+      { name: "Sean Nalewanyj", handle: "@Sean_Nalewanyj", focus: "No-BS Lifting & Fat Loss" },
+      { name: "Noel Deyzel", handle: "@NoelDeyzel", focus: "Encouraging, Practical Advice" },
+      { name: "LeanBeefPatty", handle: "@theleanbeefpatty", focus: "Approachable Workouts & Form" },
+      { name: "Chris Bumstead", handle: "@ChrisBumstead", focus: "Hypertrophy & Training Intensity" },
+      { name: "Sam Sulek", handle: "@sam_sulek", focus: "Straightforward Training Vlogs" },
+      { name: "Kiana Docherty", handle: "@KianaDocherty", focus: "Nutrition Psychology & Habits" },
+      { name: "Will Tennyson", handle: "@WillTennyson", focus: "Relatable Fitness & Food" }
+    ];
+
+    const ALL_CREATOR_NAMES = [
+      "Layne Norton",
+      "Jeff Nippard",
+      "Jeremy Ethier",
+      "Sean Nalewanyj",
+      "Noel Deyzel",
+      "LeanBeefPatty",
+      "Chris Bumstead",
+      "Sam Sulek",
+      "Kiana Docherty",
+      "Will Tennyson"
+    ];
+
+    const channelsGrid = document.getElementById("channels-grid");
+    const ytForm = document.getElementById("yt-search-form");
+    const ytInput = document.getElementById("yt-query-input");
+    const ytCreatorSelect = document.getElementById("yt-creator-select");
+    const ytFormatSelect = document.getElementById("yt-format-select");
+    const ytPresetBtns = document.querySelectorAll(".yt-preset");
+
+    function renderChannels() {
+      channelsGrid.innerHTML = "";
+      CREATORS_ROSTER.forEach((creator) => {
+        const a = document.createElement("a");
+        a.href = `https://www.youtube.com/${creator.handle}`;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         a.className = "card rounded-lg p-3.5 flex flex-col justify-between gap-2 transition";
@@ -638,9 +724,17 @@
       const formatChoice = ytFormatSelect.value;
 
       if (creatorChoice === "ALL") {
-        const orGroup = ALL_CREATOR_NAMES.map((n) => `"${n}"`).join(" OR "); parts.push(`(${orGroup})`);
+        const orGroup = ALL_CREATOR_NAMES.map((n) => `"${n}"`).join(" OR ");
+        parts.push(`(${orGroup})`);
       } else if (creatorChoice !== "OPEN") {
-        parts.push(`"${creatorChoice}"`); }  if (formatChoice) { parts.push(formatChoice); }  const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(parts.join(" "))}`;
+        parts.push(`"${creatorChoice}"`);
+      }
+
+      if (formatChoice) {
+        parts.push(formatChoice);
+      }
+
+      const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(parts.join(" "))}`;
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
@@ -1180,4 +1274,319 @@
       body.className = "space-y-4 text-sm text-[#cfd4d8]";
       body.innerHTML = `
         <div>
-          <h4 class="text-xs font-semibold text-white
+          <h4 class="text-xs font-semibold text-white uppercase tracking-wide mb-2">Ingredients</h4>
+          <ul class="list-disc list-inside space-y-1 text-sm text-[#cfd4d8]">
+            ${r.ingredients.map((i) => `<li>${i}</li>`).join("")}
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-semibold text-white uppercase tracking-wide mb-2">Instructions</h4>
+          <ol class="list-decimal list-inside space-y-2 text-sm text-[#cfd4d8]">
+            ${r.steps.map((s) => `<li>${s}</li>`).join("")}
+          </ol>
+        </div>
+        <div class="p-3 rounded bg-[#2b7de9]/15 border-l-2 border-[#4da3ff] text-xs text-[#e8e6e3] leading-relaxed">
+          <strong class="text-[#6ab0ff]">${r.tipLabel || "Tip"}:</strong> ${r.tip}
+        </div>
+      `;
+      article.appendChild(body);
+
+      if (r.researchQuery) {
+        const footer = document.createElement("div");
+        footer.className = "pt-3 border-t border-[#303437]";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "text-xs font-medium text-[#6ab0ff] hover:underline";
+        btn.textContent = r.researchLabel || "See related research →";
+        btn.addEventListener("click", () => {
+          switchTab("research", "recipes");
+          input.value = r.researchQuery;
+          searchPubMed();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        footer.appendChild(btn);
+        article.appendChild(footer);
+      }
+
+      recipeReaderContent.innerHTML = "";
+      recipeReaderContent.appendChild(article);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderRecipes() {
+      recipesHubView.classList.remove("hidden");
+      recipeReaderView.classList.add("hidden");
+
+      const filtered = activeRecipeCategory === "All"
+        ? RECIPES
+        : RECIPES.filter((r) => r.category === activeRecipeCategory);
+
+      recipesGrid.innerHTML = "";
+      filtered.forEach((r) => {
+        const card = document.createElement("div");
+        card.className = "card rounded-lg p-4 flex flex-col justify-between gap-3 transition";
+
+        let imgHtml = "";
+        if (r.image) {
+          imgHtml = `<img src="${r.image}" alt="${r.title}" class="w-full h-44 object-cover rounded-md border border-[#303437] mb-2" onerror="this.style.display='none'" />`;
+        }
+
+        const top = document.createElement("div");
+        top.className = "space-y-2";
+        top.innerHTML = `
+          ${imgHtml}
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#2b7de9]/20 text-[#6ab0ff]">${r.category}</span>
+            <span class="text-[11px] text-[#9da5ab] truncate max-w-[160px]">${r.meta.split("|")[0].trim()}</span>
+          </div>
+          <h3 class="text-sm font-bold text-white leading-snug">${r.title}</h3>
+          <p class="text-xs text-[#cfd4d8] leading-relaxed line-clamp-2">${r.intro}</p>
+          <div class="text-[11px] font-medium text-[#6ab0ff] pt-1">${r.macros.split("|")[0].trim()}</div>
+        `;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "self-start text-xs font-medium text-[#6ab0ff] hover:underline";
+        btn.textContent = "View Recipe →";
+        btn.addEventListener("click", () => openRecipe(r));
+
+        card.appendChild(top);
+        card.appendChild(btn);
+        recipesGrid.appendChild(card);
+      });
+    }
+
+    recipeBackBtn.addEventListener("click", () => {
+      recipeReaderView.classList.add("hidden");
+      recipesHubView.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    recipeCatBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeRecipeCategory = btn.getAttribute("data-rcat");
+        recipeCatBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        renderRecipes();
+      });
+    });
+
+    // --- PubMed Search Logic ---
+    const form = document.getElementById("search-form");
+    const input = document.getElementById("query-input");
+    const sortSelect = document.getElementById("sort-select");
+    const typeSelect = document.getElementById("type-select");
+    const dateSelect = document.getElementById("date-select");
+    const humansCheck = document.getElementById("humans-check");
+    const freeCheck = document.getElementById("free-check");
+    const statusEl = document.getElementById("status");
+    const resultsList = document.getElementById("results-list");
+    const footerLink = document.getElementById("footer-link");
+
+    const BASE_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils";
+
+    function buildFullQuery(rawQuery) {
+      const parts = [`(${rawQuery})`];
+      if (typeSelect.value === "meta") {
+        parts.push("(meta-analysis[pt] OR systematic[sb])");
+      } else if (typeSelect.value === "rct") {
+        parts.push("randomized controlled trial[pt]");
+      }
+      if (humansCheck.checked) {
+        parts.push("humans[mh]");
+      }
+      if (freeCheck.checked) {
+        parts.push("free full text[sb]");
+      }
+      return parts.join(" AND ");
+    }
+
+    async function fetchAbstracts(idList) {
+      const abstractMap = {};
+      try {
+        const efetchUrl = `${BASE_URL}/efetch.fcgi?db=pubmed&id=${idList.join(",")}&retmode=xml`;
+        const res = await fetch(efetchUrl);
+        if (!res.ok) return abstractMap;
+        const xmlText = await res.text();
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(xmlText, "text/xml");
+        const articles = xmlDoc.querySelectorAll("PubmedArticle");
+
+        articles.forEach((art) => {
+          const pmid = art.querySelector("MedlineCitation > PMID")?.textContent?.trim();
+          if (!pmid) return;
+          const absTexts = art.querySelectorAll("Abstract > AbstractText");
+          if (!absTexts.length) return;
+
+          let conclusion = "";
+          let fullParts = [];
+          absTexts.forEach((node) => {
+            const label = (node.getAttribute("Label") || "").toUpperCase();
+            const text = node.textContent.trim();
+            if (label) {
+              fullParts.push(`<strong class="text-white">${label}:</strong> ${text}`);
+            } else {
+              fullParts.push(text);
+            }
+            if (!conclusion && (label.includes("CONCLUSION") || label.includes("INTERPRETATION"))) {
+              conclusion = text;
+            }
+          });
+
+          abstractMap[pmid] = {
+            conclusion: conclusion,
+            fullHtml: fullParts.join("<br><br>")
+          };
+        });
+      } catch (e) {
+        console.warn("Could not load abstracts:", e);
+      }
+      return abstractMap;
+    }
+
+    async function searchPubMed() {
+      const rawQuery = input.value.trim();
+      if (!rawQuery) return;
+
+      const fullTerm = buildFullQuery(rawQuery);
+      const sort = sortSelect.value;
+      const relDays = dateSelect.value;
+
+      statusEl.textContent = "Searching PubMed...";
+      resultsList.innerHTML = "";
+      footerLink.innerHTML = "";
+
+      try {
+        let searchUrl = `${BASE_URL}/esearch.fcgi?db=pubmed&term=${encodeURIComponent(fullTerm)}&retmode=json&retmax=5&sort=${encodeURIComponent(sort)}`;
+        if (relDays) {
+          searchUrl += `&datetype=pdat&reldate=${encodeURIComponent(relDays)}`;
+        }
+
+        const searchRes = await fetch(searchUrl);
+        if (!searchRes.ok) throw new Error("PubMed search request failed.");
+        const searchData = await searchRes.json();
+
+        const idList = searchData?.esearchresult?.idlist || [];
+        const totalCount = searchData?.esearchresult?.count || "0";
+
+        if (idList.length === 0) {
+          statusEl.textContent = `No articles matched "${rawQuery}" with those filters.`;
+          return;
+        }
+
+        const summaryUrl = `${BASE_URL}/esummary.fcgi?db=pubmed&id=${idList.join(",")}&retmode=json`;
+        const [summaryRes, abstractMap] = await Promise.all([
+          fetch(summaryUrl),
+          fetchAbstracts(idList)
+        ]);
+
+        if (!summaryRes.ok) throw new Error("PubMed summary request failed.");
+        const summaryData = await summaryRes.json();
+        const resultObj = summaryData?.result || {};
+
+        statusEl.textContent = `Top 5 of ${Number(totalCount).toLocaleString()} results:`;
+
+        idList.forEach((pmid) => {
+          const article = resultObj[pmid];
+          if (!article) return;
+
+          const li = document.createElement("li");
+          li.className = "card rounded-lg p-4 transition";
+
+          const link = document.createElement("a");
+          link.className = "block text-[#6ab0ff] hover:underline font-semibold text-sm mb-1";
+          link.href = `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = article.title || `PMID: ${pmid}`;
+
+          const firstAuthor = article.authors?.[0]?.name || "Unknown author";
+          const journal = article.source || "";
+          const pubDate = article.pubdate ? article.pubdate.split(" ")[0] : "";
+
+          const meta = document.createElement("div");
+          meta.className = "text-xs text-[#a6adb3] mb-2";
+          meta.textContent = `${firstAuthor} et al. • ${journal} (${pubDate})`;
+
+          li.appendChild(link);
+          li.appendChild(meta);
+
+          const absData = abstractMap[pmid];
+          if (absData && (absData.conclusion || absData.fullHtml)) {
+            const details = document.createElement("details");
+            details.className = "mt-2 text-xs text-[#cfd4d8]";
+
+            const summary = document.createElement("summary");
+            summary.className = "cursor-pointer text-[#4da3ff] hover:underline font-medium select-none";
+            summary.textContent = absData.conclusion ? "Read Abstract / Key Takeaway" : "Read Abstract";
+            details.appendChild(summary);
+
+            const body = document.createElement("div");
+            body.className = "mt-2 p-3 rounded bg-[#181a1b] border border-[#2c3033] leading-relaxed space-y-2";
+            if (absData.conclusion) {
+              body.innerHTML = `<div class="p-2 rounded bg-[#2b7de9]/15 border-l-2 border-[#4da3ff] text-[#e8e6e3]"><strong class="text-[#6ab0ff]">Authors' Conclusion:</strong> ${absData.conclusion}</div><div>${absData.fullHtml}</div>`;
+            } else {
+              body.innerHTML = absData.fullHtml;
+            }
+            details.appendChild(body);
+            li.appendChild(details);
+          }
+
+          resultsList.appendChild(li);
+        });
+
+        let webTerm = fullTerm;
+        if (relDays) {
+          const years = Math.round(Number(relDays) / 365);
+          webTerm += ` AND "last ${years} years"[dp]`;
+        }
+
+        const allLink = document.createElement("a");
+        allLink.href = `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(webTerm)}`;
+        allLink.target = "_blank";
+        allLink.rel = "noopener noreferrer";
+        allLink.className = "text-[#6ab0ff] hover:underline";
+        allLink.textContent = "View all results on PubMed →";
+        footerLink.appendChild(allLink);
+
+      } catch (err) {
+        statusEl.textContent = `Error: ${err.message}`;
+      }
+    }
+
+    // --- Event Listeners ---
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      searchPubMed();
+    });
+
+    [sortSelect, typeSelect, dateSelect, humansCheck, freeCheck].forEach((el) => {
+      el.addEventListener("change", () => {
+        if (input.value.trim()) {
+          searchPubMed();
+        }
+      });
+    });
+
+    // --- Initialize all tabs ---
+    window.addEventListener("DOMContentLoaded", () => {
+      showRotatedPresets();
+      renderMyths();
+      renderChannels();
+      renderBlog();
+      renderRecipes();
+
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get("q");
+      if (!q) return;
+
+      input.value = q;
+      if (params.has("type")) typeSelect.value = params.get("type");
+      if (params.has("date")) dateSelect.value = params.get("date");
+      if (params.has("humans")) humansCheck.checked = params.get("humans") === "1";
+      if (params.has("free")) freeCheck.checked = params.get("free") === "1";
+
+      searchPubMed();
+    });
+  </script>
+</body>
+</html>
