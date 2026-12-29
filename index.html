@@ -70,7 +70,7 @@
 
     <!-- TAB 1: Research Finder (Active PubMed Engine) -->
     <section id="tab-research" class="tab-panel">
-      <!-- Contextual Back Button -->
+      <!-- Contextual Back Button (shown only when arriving from Myth vs. Evidence or Blog) -->
       <div id="back-banner" class="hidden mb-4">
         <button
           type="button"
@@ -86,7 +86,7 @@
         <p class="text-sm text-[#9da5ab]">Search peer-reviewed studies directly without paywalls or fluff.</p>
       </div>
 
-      <!-- Rotating Quick Topic Presets -->
+      <!-- Rotating Quick Topic Presets (20-topic curated pool) -->
       <div class="mb-4 flex flex-wrap items-center gap-2">
         <span class="text-xs text-[#9da5ab] mr-1">Featured topics:</span>
         <div id="presets-container" class="flex flex-wrap items-center gap-2"></div>
@@ -258,7 +258,7 @@
       <div id="channels-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </section>
 
-    <!-- TAB 4: Blog -->
+    <!-- TAB 4: Blog (Editorial Hub: Pinned Start Here + 2-Column Grid + Full Reader) -->
     <section id="tab-blog" class="tab-panel hidden">
       <div class="mb-5">
         <h2 class="text-lg font-semibold text-white mb-1">Personal Health Journey &amp; Blog</h2>
@@ -273,6 +273,7 @@
           <h3 class="text-sm font-semibold text-white">All Posts</h3>
           <div id="blog-categories" class="flex flex-wrap gap-2">
             <button type="button" data-bcat="All" class="filter-pill active px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] transition">All</button>
+            <button type="button" data-bcat="Commentary" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Commentary</button>
             <button type="button" data-bcat="Nutrition" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Nutrition</button>
             <button type="button" data-bcat="Training" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Training</button>
             <button type="button" data-bcat="Day in the Life" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Day in the Life</button>
@@ -296,38 +297,14 @@
       </div>
     </section>
 
-    <!-- TAB 5: Recipes -->
+    <!-- TAB 5: Recipes (Placeholder Shell) -->
     <section id="tab-recipes" class="tab-panel hidden">
-      <div class="mb-5">
-        <h2 class="text-lg font-semibold text-white mb-1">Daily Recipes — What I Actually Eat</h2>
-        <p class="text-sm text-[#9da5ab]">Simple, repeatable meals with rough prep times, basic macros, and zero complicated meal-prep fluff.</p>
-      </div>
-
-      <!-- Recipes Hub View -->
-      <div id="recipes-hub-view" class="space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <h3 class="text-sm font-semibold text-white">All Recipes (5)</h3>
-          <div id="recipe-categories" class="flex flex-wrap gap-2">
-            <button type="button" data-rcat="All" class="filter-pill active px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] transition">All</button>
-            <button type="button" data-rcat="Breakfast" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Breakfast</button>
-            <button type="button" data-rcat="Dessert / Snack" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Dessert / Snack</button>
-            <button type="button" data-rcat="Sauces & Dressings" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Sauces &amp; Dressings</button>
-          </div>
-        </div>
-
-        <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </div>
-
-      <!-- Recipe Reader View -->
-      <div id="recipe-reader-view" class="hidden space-y-4">
-        <button
-          type="button"
-          id="recipe-back-btn"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-[#222527] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff] transition"
-        >
-          ← Back to All Recipes
-        </button>
-        <div id="recipe-reader-content"></div>
+      <div class="card rounded-lg p-8 text-center">
+        <span class="inline-block px-2.5 py-1 rounded text-[11px] font-semibold bg-[#2b7de9]/20 text-[#6ab0ff] mb-3">Coming Soon</span>
+        <h2 class="text-lg font-semibold text-white mb-2">Daily Recipes — What I Actually Eat</h2>
+        <p class="text-sm text-[#9da5ab] max-w-md mx-auto">
+          Simple, repeatable meals with rough prep times, basic macros, and zero complicated meal-prep fluff.
+        </p>
       </div>
     </section>
 
@@ -337,59 +314,7 @@
     OpenFit Science • Powered directly by PubMed (NCBI E-utilities)
   </footer>
 
-  <!-- Full-Size Image Lightbox Modal -->
-  <div
-    id="image-lightbox"
-    class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Enlarged recipe photo"
-  >
-    <button
-      type="button"
-      id="lightbox-close"
-      class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#222527] border border-[#3a3f42] text-white hover:border-[#4da3ff] flex items-center justify-center text-lg leading-none transition"
-      aria-label="Close enlarged photo"
-    >
-      ×
-    </button>
-    <img
-      id="lightbox-img"
-      src=""
-      alt=""
-      class="max-w-full max-h-[88vh] object-contain rounded-lg border border-[#303437] shadow-2xl"
-    />
-  </div>
-
   <script>
-    // --- Image Lightbox Logic ---
-    const lightbox = document.getElementById("image-lightbox");
-    const lightboxImg = document.getElementById("lightbox-img");
-    const lightboxClose = document.getElementById("lightbox-close");
-
-    function openLightbox(src, alt) {
-      lightboxImg.src = src;
-      lightboxImg.alt = alt || "Recipe photo";
-      lightbox.classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeLightbox() {
-      lightbox.classList.add("hidden");
-      lightboxImg.src = "";
-      document.body.style.overflow = "";
-    }
-
-    lightboxClose.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !lightbox.classList.contains("hidden")) {
-        closeLightbox();
-      }
-    });
-
     // --- Navigation Tabs & Contextual Back Button ---
     const tabBtns = document.querySelectorAll(".tab-btn");
     const tabPanels = document.querySelectorAll(".tab-panel");
@@ -406,8 +331,7 @@
         returnTab = showBackFrom;
         const labels = {
           myths: "← Back to Myth vs. Evidence",
-          blog: "← Back to Blog",
-          recipes: "← Back to Recipes"
+          blog: "← Back to Blog"
         };
         backToOriginBtn.textContent = labels[showBackFrom] || "← Back";
         backBanner.classList.remove("hidden");
@@ -822,12 +746,30 @@
         researchQuery: '("GLP-1" OR "semaglutide") AND "weight loss"'
       },
       {
-        id: "oatmeal-not-unhealthy",
+        id: "not-trying-unc",
+        pinned: false,
+        title: "Not Trying to Be an Unc..... But",
+        date: "December 2026",
+        tag: "Commentary",
+        excerpt: "Young lifters today have the mechanism of fitness down thanks to the internet—but often miss the meaning behind cardio, diet, and those 1,000+ mg sodium packets.",
+        paragraphs: [
+          "I swear I’m not trying to be one of those older uncs who constantly complain about how things used to be and how young people today don’t understand anything, but… I am 52 years old, and while I’ve always considered myself to be 28 in my heart, the last few years have painfully reminded me that just isn’t the case. With those years has come at least some modicum of wisdom, especially with regard to today’s fitness scene. Having said that, young people today actually understand quite a bit, especially when compared to my generation. The free flow of information is unprecedented, and just about everything is searchable on Google, AI, or both. That doesn’t free them from all criticism, though, because everyone seems to have the mechanism of it all down—they just lack a bit of understanding about the meaning behind it.",
+          "Not everything is about lifting and gaining muscle. Cardio is just as important a part of one’s fitness as resistance training, if not more important. Greg Doucette once said if you put a gun to his head and said he could only pick one type of exercise for the rest of his life, it’s cardio all day long and it’s not even close. Yet even with the droves of people doing cardio, most miss the mark on why they are doing it. Social media is obsessed with fat loss—constantly debating how long to do cardio, how many steps to get in, and what incline level is the key to unlocking it. While burning calories and losing fat are nice side effects, people often forget that the whole point is heart health. Cardio is literally short for cardiovascular—“relating to, involving, or affecting the heart and blood vessels.” The main point is heart health and the longevity it supports. Tying cardio strictly to calorie burn is misguided and can easily lead to habits that work against a healthy lifestyle.",
+          "Fat loss really starts and ends in the kitchen. Exercise—whether lifting or cardio—matters a lot, but to carry less body fat, keep lean mass, or lose weight, your diet needs to be dialed in. Everyone looking to better their health should invest in a food scale and understand their calorie intake and macronutrients (protein, carbs, and fats). A lot of people seem to treat time in the gym as a hack to avoid eating properly, but no amount of lifting or time on the StairMaster will negate a poor diet. Moving massive amounts of weight isn’t automatically a marker of good health, either. A bigger person should be able to move more mass, and “bigger” doesn’t always mean more muscular. I think that’s actually where a lot of the misunderstanding around creatine comes from—I’ve heard many women say they don’t want to take it or lift weights because it will make them look “bulky,” when what they’re really worried about is looking heavier after seeing regular gym-goers who lift heavy without dialing in their diet.",
+          "As I mentioned in my oatmeal post, I’m also perplexed by the obsession over pre-workout meals—especially the overpriced cream of rice trend when it’s just ground-up rice you could make at home with white rice, a blender, and flavored protein powder. If your overall diet is properly locked in, it will fuel your workout without stressing over what gets eaten 30 minutes before you walk into the gym.",
+          "I realize we all admire our favorite influencers, and I do too, but I don’t need to eat like Chris Bumstead or anyone else prepping for a bodybuilding show. We too often mistake what’s “optimal” for a very specific competitive setting with what is healthy for the general public. Salt is another one that drives me crazy—seemingly every electrolyte packet today comes packed with thousands of milligrams of sodium. I’m probably most sensitive to this given my own health history and that of people I care about, because overconsuming sodium can carry real risks for high blood pressure and cardiovascular disease. Most of us aren’t running marathons on a regular basis, and frankly, the influencers pushing these products should know better.",
+          "Misinformation like this—and the obsession over hyper-optimization—has led to bigger problems in the gym scene, like the casual use of steroids and peptides. That’s a whole separate blog post (and a much longer one) on its own. For now, I’ll just encourage everyone to study, learn, and apply the best health practices they can. The free flow of information today is unprecedented, and it would be a terrible waste not to use it for the best possible health outcomes."
+        ],
+        researchLabel: "See the research behind this post →",
+        researchQuery: '("sodium intake" OR "salt") AND ("blood pressure" OR "cardiovascular disease")'
+      },
+      {
+        id: "oatmeal-post",
         pinned: false,
         title: "You Don't Have to Like Oatmeal, Just Don't Say It's Unhealthy",
         date: "December 2026",
         tag: "Nutrition",
-        excerpt: "My daily OG Overnight Oats recipe, tackling anti-nutrient and glyphosate fear-mongering, and how beta-glucans helped support a 43 mg/dL LDL cholesterol result.",
+        excerpt: "How a simple 5-minute overnight oats habit contributed to my 43 mg/dL LDL cholesterol—plus the full OG recipe.",
         paragraphs: [
           "Food wise, one could argue that my entire health journey started with the humble oatmeal. Overnight oats were the first meals I ever prepped ahead of time and I remember getting the OG recipe from a TikTok video and watching it over and over again while I was making it in my kitchen. The recipe has evolved into a few different variants over the last couple of years, but I have had this breakfast in one form or another every single day for 2+ years:"
         ],
@@ -835,22 +777,21 @@
           title: "OG Overnight Oats",
           image: "images/overnight-oats.jpg",
           meta: "Prep: 5 mins | Chill: Overnight (6–8 hrs) | Servings: 1",
-          macros: "~495 kcal • ~45g Protein • ~48g Carbs • ~13g Fat  (+~55 cal with optional banana)",
+          macros: "~495 kcal • ~45g Protein • ~48g Carbs • ~13g Fat",
           ingredients: [
             "1/2 cup rolled oats",
-            "2 tbsp chia seeds (or flax)",
+            "2 tbsp chia seeds",
             "1 scoop vanilla protein powder",
             "1/2 cup nonfat Greek yogurt",
             "1/3 cup unsweetened almond milk",
             "1 tsp vanilla extract",
             "1/3 cup frozen blueberries",
-            "Optional: 1/2 medium banana if consuming as a pre-workout (+~55 calories, ~14g carbs)"
+            "Optional: 1/2 medium banana if consuming pre-workout (+~55 kcal, ~14g carbs)"
           ],
           steps: [
             "Dry ingredients first: Combine the rolled oats, chia seeds, and vanilla protein powder in a jar or container.",
             "Add wet ingredients: Stir in the nonfat Greek yogurt, unsweetened almond milk, and vanilla extract. Mix thoroughly.",
-            "Top & refrigerate: Scatter frozen blueberries over the top. If consuming as a pre-workout, slice 1/2 medium banana on top.",
-            "Chill: Cover and refrigerate overnight (or 6–8 hours). Stir gently before digging in."
+            "Refrigerate overnight: Top with the frozen blueberries (see Pro Tip) and refrigerate for 6–8 hours to set. Top with sliced banana right before eating if using as a pre-workout meal."
           ],
           proTip: "Place the frozen blueberries on top without mixing them in. As they thaw overnight, they bleed naturally into the oats and form a rich fruit syrup layer."
         },
@@ -932,147 +873,6 @@
       }
     ];
 
-    // --- Recipes Bank ---
-    const RECIPES = [
-      {
-        id: "og-overnight-oats",
-        title: "OG Overnight Oats",
-        category: "Breakfast",
-        image: "images/overnight-oats.jpg",
-        meta: "Prep: 5 mins | Chill: Overnight (6–8 hrs) | Servings: 1",
-        macros: "~495 kcal • ~45g Protein • ~48g Carbs • ~13g Fat  (+~55 cal with optional banana)",
-        intro: "One simple recipe to change your life. This is the OG overnight oats that helped me lose 80+ lbs, reverse my diabetes and lower my cholesterol.",
-        ingredients: [
-          "1/2 cup rolled oats",
-          "2 tbsp chia seeds (or flaxseeds)",
-          "1 scoop vanilla protein powder",
-          "1/2 cup nonfat Greek yogurt",
-          "1/3 cup unsweetened almond milk",
-          "1 tsp vanilla extract",
-          "1/3 cup frozen blueberries",
-          "Optional: 1/2 medium banana if consuming as a pre-workout (+~55 calories, ~14g carbs)"
-        ],
-        steps: [
-          "Dry ingredients first: Combine the rolled oats, chia seeds, and vanilla protein powder in a jar or container.",
-          "Add wet ingredients: Stir in the nonfat Greek yogurt, unsweetened almond milk, and vanilla extract. Mix thoroughly.",
-          "Top & refrigerate: Scatter frozen blueberries over the top. If consuming as a pre-workout, slice 1/2 medium banana on top.",
-          "Chill: Cover and refrigerate overnight (or 6–8 hours). Stir gently before digging in."
-        ],
-        tipLabel: "Pro Tip",
-        tip: "Place the frozen blueberries on top without mixing them in. As they thaw overnight, they bleed naturally into the oats and form a rich fruit syrup layer.",
-        researchLabel: "See research on oats & cholesterol →",
-        researchQuery: '("oats" OR "beta-glucan") AND "LDL cholesterol"'
-      },
-      {
-        id: "banana-cream-pie-yogurt-bowl",
-        title: "Banana Cream Pie Greek Yogurt Bowl",
-        category: "Dessert / Snack",
-        meta: "Prep: 3 mins | Servings: 1",
-        macros: "~181 kcal • 12.1g Protein • 28.7g Net Carbs • 4g Fiber • 1g Fat",
-        intro: "For those that don't want to put protein powder into every yogurt bowl, this delicious recipe will soon be your favorite sweet treat.",
-        ingredients: [
-          "1/2 medium banana (~59g, peeled)",
-          "1/2 tbsp sugar-free vanilla Jell-O pudding mix (~4.5g)",
-          "1/2 tbsp Swerve brown sugar replacement",
-          "1/2 tsp ground cinnamon",
-          "100g plain nonfat Greek yogurt",
-          "1/3 cup frozen blueberries (~48g)",
-          "1/4 batch air-fried cinnamon oat granola (~5g oats)",
-          "1 tbsp sugar-free maple syrup"
-        ],
-        steps: [
-          "Make the Pudding Base: Mash the banana in a bowl until smooth, then stir in the sugar-free vanilla pudding mix, Swerve brown sugar, and cinnamon until thickened.",
-          "Fold into Yogurt: Gently fold the spiced banana mixture into the Greek yogurt until creamy and evenly combined.",
-          "Top & Serve: Top with frozen blueberries and toasted oat granola, then finish with a drizzle of sugar-free maple syrup."
-        ],
-        tipLabel: "Protein Boost Option",
-        tip: "Fold in 1/2 scoop of vanilla whey alongside the pudding mix to bring the bowl to ~241 kcal and 24.6g protein.",
-        researchLabel: "See research on protein & satiety →",
-        researchQuery: '("Greek yogurt" OR "dairy protein") AND "satiety"'
-      },
-      {
-        id: "creamy-honey-mustard",
-        title: "Creamy Honey Mustard Dressing",
-        category: "Sauces & Dressings",
-        meta: "Prep: 1 min | Yield: 1 Serving (~3 tbsp)",
-        macros: "~45 kcal • <0.5g Protein • ~3g Carbs • 3.5g Fat",
-        intro: "Delicious and low calorie sauces are the key to remaining consistent in a caloric deficit. Use this creamy sauce to top not only your favorite sides and finger foods, but also salads, coleslaw and broccoli.",
-        ingredients: [
-          "1 tbsp (15g) light mayonnaise",
-          "1 tbsp (15g) yellow mustard",
-          "1 tbsp (15ml) sugar-free maple syrup",
-          "1 tsp (5ml) Korean apple rice vinegar",
-          "1/4 tsp onion powder",
-          "Pinch each of salt & black pepper"
-        ],
-        steps: [
-          "Combine Base: In a small bowl or ramekin, add the light mayonnaise, yellow mustard, and sugar-free maple syrup.",
-          "Add Acid & Seasoning: Add Korean apple rice vinegar, onion powder, and a small pinch of salt and black pepper.",
-          "Whisk: Whisk vigorously with a small fork until silky, smooth, and fully emulsified.",
-          "Serve: Toss directly over mixed greens or drizzle over salads."
-        ],
-        tipLabel: "Chicken Dipping Sauce Variation",
-        tip: "To turn this into a thick, clingy dipping sauce for chicken tenders or sliced breast, increase the light mayonnaise to 1.5 tbsp (+18 kcal, +1.75g fat → Dip total: ~63 kcal).",
-        researchLabel: "See research on caloric deficit adherence →",
-        researchQuery: '("dietary adherence" OR "caloric restriction") AND "weight loss"'
-      },
-      {
-        id: "curried-egg-white-bites",
-        title: "Curried Egg White Bites",
-        category: "Breakfast",
-        meta: "Air Fryer: 14 mins @ 345°F | Yield: 7 bites (1 silicone mold)",
-        macros: "Per bite: 32 kcal • 4.8g P • 0.9g C • 0.9g F  |  Full batch: 226 kcal • 33.7g P",
-        intro: "Why pay through the nose at Starbucks when you can make a healthier version of these delicious breakfast bites at home? Fast, quick and easy right out of your air fryer.",
-        ingredients: [
-          "1 cup (8 oz) liquid egg whites",
-          "1/2 tsp curry powder",
-          "1/4 cup shredded part-skim mozzarella",
-          "1/4 cup chopped mini sweet peppers (red & yellow)",
-          "Salt & black pepper, to taste",
-          "Nonstick cooking spray"
-        ],
-        steps: [
-          "Prep Mold: Lightly spray a silicone egg-bite mold with nonstick spray.",
-          "Add Mix-Ins: Divide the chopped peppers and a pinch of shredded mozzarella among the cups.",
-          "Whisk & Fill: Whisk liquid egg whites with curry powder, salt, and pepper. Fill each cup about 3/4 full.",
-          "Air Fry: Air fry uncovered at 345°F for 14 minutes, until just set.",
-          "Rest & Release: Let rest in the mold for 3–5 minutes, then gently release. (Optional: air fry bites directly in the basket 2–3 minutes at 350°F for firmer bottoms.)"
-        ],
-        tipLabel: "Storage & Reheat",
-        tip: "Refrigerate up to 4 days. Enjoy cold, or reheat 20–30 seconds in the microwave or 2–3 minutes in the air fryer at 325–350°F.",
-        researchLabel: "See research on egg whites & muscle →",
-        researchQuery: '("egg white" OR "egg protein") AND "muscle protein synthesis"'
-      },
-      {
-        id: "high-protein-pancakes",
-        title: "High-Protein Pancakes",
-        category: "Breakfast",
-        image: "images/protein-pancakes.jpg",
-        meta: "Cook: ~6 mins | Yield: 6 pancakes (2 servings of 3)",
-        macros: "Per serving (3 pancakes + syrup): ~231 kcal • ~20.4g Protein • ~30g Carbs • ~1.5g Fat  (+~25 cal with optional strawberries)",
-        intro: "We might as well just call these pancakes because they're that good! This delicious recipe will be the star of your breakfast table.",
-        ingredients: [
-          "1 medium banana (~118g)",
-          "2/3 cup liquid egg whites (~160g)",
-          "5/8 cup rolled oats (~55g)",
-          "1 scoop (30g) whey isolate",
-          "1/2 tsp baking powder",
-          "Optional: Sugar-free syrup (~15 kcal per serving)",
-          "Optional - add strawberries for a texture/flavor contrast for minimal added calories (~25 calories per 1/2 cup sliced)"
-        ],
-        steps: [
-          "Blend Batter: Blend the banana, liquid egg whites, rolled oats, whey isolate, and baking powder until completely smooth.",
-          "Preheat Skillet: Heat a nonstick skillet over medium heat.",
-          "Cook Pancakes: Pour batter to form 6 small pancakes. Cook 2–3 minutes per side until golden.",
-          "Serve: Plate 3 pancakes per serving and top with sugar-free syrup and optional sliced strawberries."
-        ],
-        tipLabel: "Fiber Note",
-        tip: "Each serving of 3 pancakes provides ~3.6g of dietary fiber (~27g net carbs). Adding 1/2 cup sliced strawberries adds about 1.5g extra fiber for ~25 calories.",
-        researchLabel: "See research on whey protein & breakfast →",
-        researchQuery: '("whey protein" AND "breakfast") AND "satiety"'
-      }
-    ];
-
     const blogHubView = document.getElementById("blog-hub-view");
     const blogReaderView = document.getElementById("blog-reader-view");
     const blogPinnedContainer = document.getElementById("blog-pinned-container");
@@ -1129,12 +929,7 @@
         const rBox = document.createElement("div");
         rBox.className = "my-4 p-4 rounded-lg bg-[#181a1b] border border-[#303437] space-y-3";
         rBox.innerHTML = `
-          ${r.image ? `
-            <button type="button" class="enlarge-photo-btn group relative block w-full text-left overflow-hidden rounded-md border border-[#303437] hover:border-[#4da3ff] transition" data-src="${r.image}" data-alt="${r.title}">
-              <img src="${r.image}" alt="${r.title}" class="w-full h-56 object-cover" onerror="this.closest('button').style.display='none'" />
-              <span class="absolute bottom-2 right-2 px-2 py-1 rounded bg-black/70 text-[11px] font-medium text-white backdrop-blur-sm group-hover:bg-[#2b7de9] transition">Click to enlarge ⤢</span>
-            </button>
-          ` : ""}
+          ${r.image ? `<img src="${r.image}" alt="${r.title}" class="w-full h-56 object-cover rounded-md border border-[#303437]" onerror="this.style.display='none'" />` : ""}
           <div class="border-b border-[#303437] pb-2">
             <div class="text-base font-bold text-white">${r.title}</div>
             <div class="text-xs text-[#9da5ab]">${r.meta}</div>
@@ -1156,12 +951,6 @@
             <strong class="text-[#6ab0ff]">Pro Tip:</strong> ${r.proTip}
           </div>
         `;
-        const photoBtn = rBox.querySelector(".enlarge-photo-btn");
-        if (photoBtn) {
-          photoBtn.addEventListener("click", () => {
-            openLightbox(photoBtn.getAttribute("data-src"), photoBtn.getAttribute("data-alt"));
-          });
-        }
         body.appendChild(rBox);
       }
 
@@ -1295,154 +1084,6 @@
         activeBlogCategory = btn.getAttribute("data-bcat");
         blogCatBtns.forEach((b) => b.classList.toggle("active", b === btn));
         renderBlog();
-      });
-    });
-
-    // --- Recipes Logic ---
-    const recipesHubView = document.getElementById("recipes-hub-view");
-    const recipeReaderView = document.getElementById("recipe-reader-view");
-    const recipesGrid = document.getElementById("recipes-grid");
-    const recipeReaderContent = document.getElementById("recipe-reader-content");
-    const recipeBackBtn = document.getElementById("recipe-back-btn");
-    const recipeCatBtns = document.querySelectorAll("#recipe-categories .filter-pill");
-    let activeRecipeCategory = "All";
-
-    function openRecipe(r) {
-      recipesHubView.classList.add("hidden");
-      recipeReaderView.classList.remove("hidden");
-
-      const article = document.createElement("article");
-      article.className = "card rounded-lg p-6 space-y-5";
-
-      let imgHtml = "";
-      if (r.image) {
-        imgHtml = `
-          <button type="button" class="enlarge-photo-btn group relative block w-full text-left overflow-hidden rounded-md border border-[#303437] hover:border-[#4da3ff] transition" data-src="${r.image}" data-alt="${r.title}">
-            <img src="${r.image}" alt="${r.title}" class="w-full h-64 sm:h-72 object-cover" onerror="this.closest('button').style.display='none'" />
-            <span class="absolute bottom-2 right-2 px-2.5 py-1 rounded bg-black/70 text-[11px] font-medium text-white backdrop-blur-sm group-hover:bg-[#2b7de9] transition">Click to enlarge ⤢</span>
-          </button>
-        `;
-      }
-
-      const header = document.createElement("div");
-      header.className = "space-y-2 border-b border-[#303437] pb-4";
-      header.innerHTML = `
-        ${imgHtml}
-        <div class="flex flex-wrap items-center gap-2 pt-2">
-          <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#2b7de9]/20 text-[#6ab0ff]">${r.category}</span>
-          <span class="text-xs text-[#9da5ab]">${r.meta}</span>
-        </div>
-        <h3 class="text-xl font-bold text-white">${r.title}</h3>
-        <p class="text-sm text-[#cfd4d8] leading-relaxed">${r.intro}</p>
-        <div class="inline-block mt-1 px-3 py-1.5 rounded bg-[#181a1b] border border-[#303437] text-xs font-semibold text-[#6ab0ff]">
-          ${r.macros}
-        </div>
-      `;
-      const photoBtn = header.querySelector(".enlarge-photo-btn");
-      if (photoBtn) {
-        photoBtn.addEventListener("click", () => {
-          openLightbox(photoBtn.getAttribute("data-src"), photoBtn.getAttribute("data-alt"));
-        });
-      }
-      article.appendChild(header);
-
-      const body = document.createElement("div");
-      body.className = "space-y-4 text-sm text-[#cfd4d8]";
-      body.innerHTML = `
-        <div>
-          <h4 class="text-xs font-semibold text-white uppercase tracking-wide mb-2">Ingredients</h4>
-          <ul class="list-disc list-inside space-y-1 text-sm text-[#cfd4d8]">
-            ${r.ingredients.map((i) => `<li>${i}</li>`).join("")}
-          </ul>
-        </div>
-        <div>
-          <h4 class="text-xs font-semibold text-white uppercase tracking-wide mb-2">Instructions</h4>
-          <ol class="list-decimal list-inside space-y-2 text-sm text-[#cfd4d8]">
-            ${r.steps.map((s) => `<li>${s}</li>`).join("")}
-          </ol>
-        </div>
-        <div class="p-3 rounded bg-[#2b7de9]/15 border-l-2 border-[#4da3ff] text-xs text-[#e8e6e3] leading-relaxed">
-          <strong class="text-[#6ab0ff]">${r.tipLabel || "Tip"}:</strong> ${r.tip}
-        </div>
-      `;
-      article.appendChild(body);
-
-      if (r.researchQuery) {
-        const footer = document.createElement("div");
-        footer.className = "pt-3 border-t border-[#303437]";
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "text-xs font-medium text-[#6ab0ff] hover:underline";
-        btn.textContent = r.researchLabel || "See related research →";
-        btn.addEventListener("click", () => {
-          switchTab("research", "recipes");
-          input.value = r.researchQuery;
-          searchPubMed();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-        footer.appendChild(btn);
-        article.appendChild(footer);
-      }
-
-      recipeReaderContent.innerHTML = "";
-      recipeReaderContent.appendChild(article);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function renderRecipes() {
-      recipesHubView.classList.remove("hidden");
-      recipeReaderView.classList.add("hidden");
-
-      const filtered = activeRecipeCategory === "All"
-        ? RECIPES
-        : RECIPES.filter((r) => r.category === activeRecipeCategory);
-
-      recipesGrid.innerHTML = "";
-      filtered.forEach((r) => {
-        const card = document.createElement("div");
-        card.className = "card rounded-lg p-4 flex flex-col justify-between gap-3 transition";
-
-        let imgHtml = "";
-        if (r.image) {
-          imgHtml = `<img src="${r.image}" alt="${r.title}" class="w-full h-44 object-cover rounded-md border border-[#303437] mb-2" onerror="this.style.display='none'" />`;
-        }
-
-        const top = document.createElement("div");
-        top.className = "space-y-2";
-        top.innerHTML = `
-          ${imgHtml}
-          <div class="flex items-center justify-between gap-2">
-            <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#2b7de9]/20 text-[#6ab0ff]">${r.category}</span>
-            <span class="text-[11px] text-[#9da5ab] truncate max-w-[160px]">${r.meta.split("|")[0].trim()}</span>
-          </div>
-          <h3 class="text-sm font-bold text-white leading-snug">${r.title}</h3>
-          <p class="text-xs text-[#cfd4d8] leading-relaxed line-clamp-2">${r.intro}</p>
-          <div class="text-[11px] font-medium text-[#6ab0ff] pt-1">${r.macros.split("|")[0].trim()}</div>
-        `;
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "self-start text-xs font-medium text-[#6ab0ff] hover:underline";
-        btn.textContent = "View Recipe →";
-        btn.addEventListener("click", () => openRecipe(r));
-
-        card.appendChild(top);
-        card.appendChild(btn);
-        recipesGrid.appendChild(card);
-      });
-    }
-
-    recipeBackBtn.addEventListener("click", () => {
-      recipeReaderView.classList.add("hidden");
-      recipesHubView.classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    recipeCatBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeRecipeCategory = btn.getAttribute("data-rcat");
-        recipeCatBtns.forEach((b) => b.classList.toggle("active", b === btn));
-        renderRecipes();
       });
     });
 
@@ -1643,13 +1284,12 @@
       });
     });
 
-    // --- Initialize all tabs ---
+    // --- Initialize rotated topics, myths, channels, blog & URL parameters ---
     window.addEventListener("DOMContentLoaded", () => {
       showRotatedPresets();
       renderMyths();
       renderChannels();
       renderBlog();
-      renderRecipes();
 
       const params = new URLSearchParams(window.location.search);
       const q = params.get("q");
