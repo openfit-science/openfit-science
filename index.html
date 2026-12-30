@@ -624,23 +624,74 @@ index.html
       return { kcal: 0, p: 0, c: 0, f: 0, note: "Added from an OpenFit Science recipe." };
     }
 
+    function parseIngredientLine(raw) {
+      let text = raw.replace(/^Optional:\s*/i, "").replace(/^Optional\s*-\s*/i, "").trim();
+      let measure = "";
+      let name = text;
+
+      // Match leading quantity + optional fraction/range/unit + optional parenthetical weight
+      const qtyRegex = /^(~?\d+(?:\s*\/\s*\d+)?(?:\.\d+)?(?:\s*(?:-|–|to)\s*\d+(?:\.\d+)?)?\s*(?:cups?|tbsp|tsp|oz|g|ml|lbs?|slices?|scoops?|medium|large|small|batch|pinch(?:\s+of)?(?:\s+each\s+of)?|handful(?:\s+of)?)?(?:\s*\([^)]*\))?)\s+(.+)$/i;
+      const m = text.match(qtyRegex);
+      if (m) {
+        measure = m[1].replace(/\bof\b/gi, "").trim();
+        name = m[2].trim();
+      } else {
+        const pinchMatch = text.match(/^(pinch(?:\s+each)?\s+of)\s+(.+)$/i);
+        if (pinchMatch) {
+          measure = pinchMatch[1].trim();
+          name = pinchMatch[2].trim();
+        }
+      }
+
+      // Clean trailing parenthetical calorie notes from display name
+      name = name.replace(/\s*\(\+~?\d+\s*cal[^)]*\)/i, "").trim();
+      // Capitalize first letter
+      if (name.length > 0) {
+        name = name.charAt(0).toUpperCase() + name.slice(1);
+      }
+      return { name, measure };
+    }
+
     function addRecipeIngredientToGrocery(ingredientText, recipeTitle, silent = false) {
       const meta = getIngredientMeta(ingredientText);
-      groceryItems.push({
-        id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
-        name: ingredientText,
-        source: recipeTitle,
-        isRecipe: true,
-        checked: false,
-        kcal: meta.kcal,
-        p: meta.p,
-        c: meta.c,
-        f: meta.f,
-        note: meta.note
-      });
+      const parsed = parseIngredientLine(ingredientText);
+      const key = parsed.name.toLowerCase();
+
+      const existing = groceryItems.find(
+        (i) => i.isRecipe && (i.key || i.name.toLowerCase()) === key
+      );
+
+      if (existing) {
+        existing.measures = existing.measures || (existing.measure ? [existing.measure] : []);
+        if (parsed.measure) existing.measures.push(parsed.measure);
+        existing.sources = existing.sources || (existing.source ? [existing.source] : []);
+        if (recipeTitle && !existing.sources.includes(recipeTitle)) {
+          existing.sources.push(recipeTitle);
+        }
+        existing.kcal = Number(existing.kcal || 0) + Number(meta.kcal || 0);
+        existing.p = Number(existing.p || 0) + Number(meta.p || 0);
+        existing.c = Number(existing.c || 0) + Number(meta.c || 0);
+        existing.f = Number(existing.f || 0) + Number(meta.f || 0);
+        existing.checked = false;
+      } else {
+        groceryItems.push({
+          id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+          key: key,
+          name: parsed.name,
+          measures: parsed.measure ? [parsed.measure] : [],
+          sources: recipeTitle ? [recipeTitle] : [],
+          isRecipe: true,
+          checked: false,
+          kcal: meta.kcal,
+          p: meta.p,
+          c: meta.c,
+          f: meta.f,
+          note: meta.note
+        });
+      }
       saveGroceryList();
       if (!silent) {
-        showToast(`Added to list! ${meta.note}`);
+        showToast(`Added ${parsed.name}! ${meta.note}`);
       }
     }
 
@@ -713,15 +764,21 @@ index.html
 
         const nameEl = document.createElement("div");
         nameEl.className = `text-sm font-medium ${item.checked ? "line-through text-[#9da5ab]" : "text-white"}`;
-        nameEl.textContent = item.name;
+        const measureList = item.measures && item.measures.length ? item.measures : (item.measure ? [item.measure] : []);
+        if (item.isRecipe && measureList.length) {
+          nameEl.innerHTML = `${item.name} <span class="text-xs font-normal text-[#9da5ab]">(${measureList.join(" + ")})</span>`;
+        } else {
+          nameEl.textContent = item.name;
+        }
         textWrap.appendChild(nameEl);
 
         if (item.isRecipe) {
+          const sourceList = item.sources && item.sources.length ? item.sources : (item.source ? [item.source] : []);
           const metaRow = document.createElement("div");
           metaRow.className = "flex flex-wrap items-center gap-2 text-[11px]";
           metaRow.innerHTML = `
-            <span class="px-1.5 py-0.5 rounded bg-[#2b7de9]/20 text-[#6ab0ff] font-medium">${item.source}</span>
-            ${item.kcal > 0 ? `<span class="text-[#9da5ab]">~${item.kcal} kcal • ${item.p}g P • ${item.c}g C • ${item.f}g F</span>` : ""}
+            <span class="px-1.5 py-0.5 rounded bg-[#2b7de9]/20 text-[#6ab0ff] font-medium">${sourceList.join(" • ")}</span>
+            ${item.kcal > 0 ? `<span class="text-[#9da5ab]">~${Math.round(item.kcal)} kcal • ${Math.round(item.p * 10) / 10}g P • ${Math.round(item.c * 10) / 10}g C • ${Math.round(item.f * 10) / 10}g F</span>` : ""}
           `;
           textWrap.appendChild(metaRow);
 
@@ -789,7 +846,10 @@ index.html
 
     document.getElementById("copy-grocery-btn").addEventListener("click", () => {
       if (!groceryItems.length) return;
-      const lines = groceryItems.map((i) => `${i.checked ? "[x]" : "[ ]"} ${i.name}`);
+      const lines = groceryItems.map((i) => {
+        const ml = i.measures && i.measures.length ? ` (${i.measures.join(" + ")})` : "";
+        return `${i.checked ? "[x]" : "[ ]"} ${i.name}${i.isRecipe ? ml : ""}`;
+      });
       navigator.clipboard.writeText(lines.join("\n")).then(() => {
         showToast("Copied grocery list to clipboard!");
       }).catch(() => {
