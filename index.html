@@ -360,30 +360,10 @@ index.html
         </div>
       </div>
 
-      <!-- Running Macro Totals (Recipe Items Only) -->
-      <div class="card rounded-lg p-4 mb-5">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-white uppercase tracking-wide">Tracked Recipe Macro Totals</span>
-          <span id="grocery-count-label" class="text-[11px] text-[#9da5ab]">0 items on list</span>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-          <div class="p-2.5 rounded-md bg-[#181a1b] border border-[#303437]">
-            <div id="total-kcal" class="text-lg font-bold text-white">0</div>
-            <div class="text-[11px] text-[#9da5ab]">Est. Calories</div>
-          </div>
-          <div class="p-2.5 rounded-md bg-[#181a1b] border border-[#303437]">
-            <div id="total-protein" class="text-lg font-bold text-[#6ab0ff]">0g</div>
-            <div class="text-[11px] text-[#9da5ab]">Protein</div>
-          </div>
-          <div class="p-2.5 rounded-md bg-[#181a1b] border border-[#303437]">
-            <div id="total-carbs" class="text-lg font-bold text-emerald-300">0g</div>
-            <div class="text-[11px] text-[#9da5ab]">Carbs</div>
-          </div>
-          <div class="p-2.5 rounded-md bg-[#181a1b] border border-[#303437]">
-            <div id="total-fat" class="text-lg font-bold text-amber-300">0g</div>
-            <div class="text-[11px] text-[#9da5ab]">Fat</div>
-          </div>
-        </div>
+      <!-- List Summary Bar -->
+      <div class="flex items-center justify-between mb-3 px-1">
+        <span class="text-xs text-[#9da5ab]">Macros shown are <strong class="text-[#cfd4d8]">typical per-serving estimates</strong> for recipe items.</span>
+        <span id="grocery-count-label" class="text-xs font-medium text-[#6ab0ff] shrink-0 ml-2">0 items on list</span>
       </div>
 
       <!-- Manual Custom Item Form -->
@@ -548,80 +528,82 @@ index.html
       renderGroceryList();
     }
 
-    // Ingredient macro & nudge metadata (matched by recipe ingredient keyword)
+    // Ingredient per-serving macro & nudge metadata (matched by recipe ingredient keyword)
     function getIngredientMeta(ingredientText) {
       const t = ingredientText.toLowerCase();
       if (t.includes("rolled oats") || t.includes("quick oats")) {
-        return { kcal: 150, p: 5, c: 27, f: 3, note: "Solid pick — oats bring beta-glucan fiber to help support healthy LDL cholesterol." };
+        return { serving: "per 1/2 cup dry", kcal: 150, p: 5, c: 27, f: 3, note: "Solid pick — oats bring beta-glucan fiber to help support healthy LDL cholesterol." };
       }
       if (t.includes("chia seeds")) {
-        return { kcal: 120, p: 4, c: 10, f: 8, note: "Great addition — packed with fiber and omega-3 fats." };
+        return { serving: "per 2 tbsp", kcal: 120, p: 4, c: 10, f: 8, note: "Great addition — packed with fiber and omega-3 fats." };
       }
       if (t.includes("flaxseed")) {
-        return { kcal: 75, p: 3, c: 4, f: 6, note: "Great pick — adds soluble fiber and healthy fats." };
+        return { serving: "per 2 tbsp", kcal: 75, p: 3, c: 4, f: 6, note: "Great pick — adds soluble fiber and healthy fats." };
       }
       if (t.includes("protein powder") || t.includes("whey isolate")) {
-        return { kcal: 120, p: 24, c: 2, f: 1, note: "Easy, high-efficiency protein boost for muscle recovery." };
+        return { serving: "per 1 scoop", kcal: 120, p: 24, c: 2, f: 1, note: "Easy, high-efficiency protein boost for muscle recovery." };
       }
       if (t.includes("greek yogurt")) {
-        return { kcal: 65, p: 11, c: 4, f: 0, note: "High-protein staple — keeps you full with minimal calories." };
+        return { serving: "per 3/4 cup", kcal: 100, p: 17, c: 6, f: 0, note: "High-protein staple — keeps you full with minimal calories." };
       }
       if (t.includes("almond milk")) {
-        return { kcal: 15, p: 0.5, c: 1, f: 1, note: "Light, low-calorie liquid base." };
+        return { serving: "per 1 cup", kcal: 30, p: 1, c: 1, f: 2.5, note: "Light, low-calorie liquid base." };
       }
       if (t.includes("blueberries")) {
-        return { kcal: 30, p: 0, c: 7, f: 0, note: "Great pick — antioxidant-rich fruit with extra fiber." };
+        return { serving: "per 1 cup", kcal: 70, p: 1, c: 17, f: 0, note: "Great pick — antioxidant-rich fruit with extra fiber." };
       }
       if (t.includes("strawberries")) {
-        return { kcal: 25, p: 0.5, c: 6, f: 0, note: "Low-calorie volume and extra vitamin C + fiber." };
+        return { serving: "per 1 cup", kcal: 50, p: 1, c: 12, f: 0, note: "Low-calorie volume and extra vitamin C + fiber." };
       }
       if (t.includes("banana")) {
-        return { kcal: 55, p: 0.5, c: 14, f: 0, note: "Quick, digestible energy and potassium." };
+        return { serving: "per 1 medium", kcal: 105, p: 1, c: 27, f: 0, note: "Quick, digestible energy and potassium." };
       }
       if (t.includes("asian pear")) {
-        return { kcal: 30, p: 0, c: 7, f: 0, note: "Crisp, high-volume fruit with extra fiber." };
+        return { serving: "per 1 medium", kcal: 50, p: 0.5, c: 13, f: 0, note: "Crisp, high-volume fruit with extra fiber." };
       }
       if (t.includes("egg whites")) {
-        return { kcal: 80, p: 17, c: 1, f: 0, note: "Almost pure lean protein — huge bang for your calorie buck." };
+        return { serving: "per 3 tbsp", kcal: 25, p: 5, c: 0, f: 0, note: "Almost pure lean protein — huge bang for your calorie buck." };
       }
       if (t.includes("turkey pepperoni")) {
-        return { kcal: 40, p: 5, c: 0, f: 2, note: "Smoky flavor and extra protein with less fat than regular pepperoni." };
+        return { serving: "per 17 slices", kcal: 70, p: 9, c: 0, f: 4, note: "Smoky flavor and extra protein with less fat than regular pepperoni." };
       }
       if (t.includes("fat-free mozzarella")) {
-        return { kcal: 45, p: 9, c: 2, f: 0, note: "High-protein, low-fat cheese swap that melts nicely when covered." };
+        return { serving: "per 1/4 cup", kcal: 45, p: 9, c: 2, f: 0, note: "High-protein, low-fat cheese swap that melts nicely when covered." };
       }
       if (t.includes("part-skim mozzarella")) {
-        return { kcal: 80, p: 7, c: 1, f: 5, note: "Balanced protein and melt for breakfast bites." };
+        return { serving: "per 1/4 cup", kcal: 80, p: 7, c: 1, f: 5, note: "Balanced protein and melt for breakfast bites." };
       }
       if (t.includes("chickpeas")) {
-        return { kcal: 90, p: 5, c: 15, f: 1.5, note: "Smart fiber + plant protein pick to thicken sauces naturally." };
+        return { serving: "per 1/2 cup", kcal: 135, p: 7, c: 22, f: 2, note: "Smart fiber + plant protein pick to thicken sauces naturally." };
       }
       if (t.includes("protein penne")) {
-        return { kcal: 190, p: 14, c: 34, f: 1.5, note: "Strong upgrade over standard pasta for protein and fiber." };
+        return { serving: "per 2 oz dry", kcal: 190, p: 14, c: 34, f: 1.5, note: "Strong upgrade over standard pasta for protein and fiber." };
       }
       if (t.includes("tortilla")) {
-        return { kcal: 70, p: 5, c: 19, f: 2, note: "Huge fiber boost (~15g) for just ~70 calories." };
+        return { serving: "per 1 tortilla", kcal: 70, p: 5, c: 19, f: 2, note: "Huge fiber boost (~15g) for just ~70 calories." };
       }
       if (t.includes("tomato sauce") || t.includes("tomato & basil sauce")) {
-        return { kcal: 25, p: 1, c: 5, f: 0, note: "Low-calorie savory base with zero added heavy cream." };
+        return { serving: "per 1/2 cup", kcal: 40, p: 2, c: 8, f: 0, note: "Low-calorie savory base with zero added heavy cream." };
       }
       if (t.includes("mini sweet peppers")) {
-        return { kcal: 10, p: 0.5, c: 2, f: 0, note: "Low-calorie crunch and micronutrients." };
+        return { serving: "per 3 peppers", kcal: 25, p: 1, c: 6, f: 0, note: "Low-calorie crunch and micronutrients." };
       }
       if (t.includes("light mayonnaise")) {
-        return { kcal: 35, p: 0, c: 1, f: 3.5, note: "Lighter swap that keeps sauces creamy for fewer calories." };
+        return { serving: "per 1 tbsp", kcal: 35, p: 0, c: 1, f: 3.5, note: "Lighter swap that keeps sauces creamy for fewer calories." };
       }
-      if (t.includes("apricot jam") || t.includes("maple syrup") || t.includes("swerve") || t.includes("pudding mix") || t.includes("vanilla extract") || t.includes("rice vinegar") || t.includes("mustard") || t.includes("hot honey") || t.includes("xanthan gum") || t.includes("baking powder") || t.includes("cinnamon") || t.includes("curry powder") || t.includes("onion powder") || t.includes("parsley") || t.includes("salt") || t.includes("cooking spray") || t.includes("granola")) {
-        const isHoney = t.includes("hot honey");
-        return {
-          kcal: isHoney ? 30 : 5,
-          p: 0,
-          c: isHoney ? 8 : 1,
-          f: 0,
-          note: isHoney ? "Adds a sweet-heat kick for ~30 kcal." : "Flavor staple that makes hitting a deficit easier."
-        };
+      if (t.includes("hot honey")) {
+        return { serving: "per 1 tbsp", kcal: 60, p: 0, c: 16, f: 0, note: "Adds a sweet-heat kick — a little goes a long way." };
       }
-      return { kcal: 0, p: 0, c: 0, f: 0, note: "Added from an OpenFit Science recipe." };
+      if (t.includes("apricot jam")) {
+        return { serving: "per 1 tbsp", kcal: 10, p: 0, c: 5, f: 0, note: "Fruit-sweetened glaze swap for minimal calories." };
+      }
+      if (t.includes("maple syrup")) {
+        return { serving: "per 2 tbsp", kcal: 15, p: 0, c: 4, f: 0, note: "Sweetens breakfast and sauces for minimal calories." };
+      }
+      if (t.includes("swerve") || t.includes("pudding mix") || t.includes("vanilla extract") || t.includes("rice vinegar") || t.includes("mustard") || t.includes("xanthan gum") || t.includes("baking powder") || t.includes("cinnamon") || t.includes("curry powder") || t.includes("onion powder") || t.includes("parsley") || t.includes("salt") || t.includes("cooking spray") || t.includes("granola")) {
+        return { serving: "per serving", kcal: 5, p: 0, c: 1, f: 0, note: "Flavor staple that makes hitting a deficit easier." };
+      }
+      return { serving: "", kcal: 0, p: 0, c: 0, f: 0, note: "Added from an OpenFit Science recipe." };
     }
 
     function parseIngredientLine(raw) {
@@ -668,10 +650,7 @@ index.html
         if (recipeTitle && !existing.sources.includes(recipeTitle)) {
           existing.sources.push(recipeTitle);
         }
-        existing.kcal = Number(existing.kcal || 0) + Number(meta.kcal || 0);
-        existing.p = Number(existing.p || 0) + Number(meta.p || 0);
-        existing.c = Number(existing.c || 0) + Number(meta.c || 0);
-        existing.f = Number(existing.f || 0) + Number(meta.f || 0);
+        existing.serving = existing.serving || meta.serving;
         existing.checked = false;
       } else {
         groceryItems.push({
@@ -682,6 +661,7 @@ index.html
           sources: recipeTitle ? [recipeTitle] : [],
           isRecipe: true,
           checked: false,
+          serving: meta.serving,
           kcal: meta.kcal,
           p: meta.p,
           c: meta.c,
@@ -709,10 +689,7 @@ index.html
     const groceryListUl = document.getElementById("grocery-list-ul");
     const groceryEmptyState = document.getElementById("grocery-empty-state");
     const groceryCountLabel = document.getElementById("grocery-count-label");
-    const totalKcalEl = document.getElementById("total-kcal");
-    const totalProteinEl = document.getElementById("total-protein");
-    const totalCarbsEl = document.getElementById("total-carbs");
-    const totalFatEl = document.getElementById("total-fat");
+
 
     function renderGroceryList() {
       const totalItems = groceryItems.length;
@@ -727,20 +704,7 @@ index.html
 
       groceryCountLabel.textContent = `${totalItems} item${totalItems === 1 ? "" : "s"} on list`;
 
-      let sumKcal = 0, sumP = 0, sumC = 0, sumF = 0;
-      groceryItems.forEach((item) => {
-        if (item.isRecipe) {
-          sumKcal += Number(item.kcal || 0);
-          sumP += Number(item.p || 0);
-          sumC += Number(item.c || 0);
-          sumF += Number(item.f || 0);
-        }
-      });
 
-      totalKcalEl.textContent = Math.round(sumKcal);
-      totalProteinEl.textContent = `${Math.round(sumP)}g`;
-      totalCarbsEl.textContent = `${Math.round(sumC)}g`;
-      totalFatEl.textContent = `${Math.round(sumF)}g`;
 
       groceryListUl.innerHTML = "";
       groceryItems.forEach((item) => {
@@ -778,7 +742,7 @@ index.html
           metaRow.className = "flex flex-wrap items-center gap-2 text-[11px]";
           metaRow.innerHTML = `
             <span class="px-1.5 py-0.5 rounded bg-[#2b7de9]/20 text-[#6ab0ff] font-medium">${sourceList.join(" • ")}</span>
-            ${item.kcal > 0 ? `<span class="text-[#9da5ab]">~${Math.round(item.kcal)} kcal • ${Math.round(item.p * 10) / 10}g P • ${Math.round(item.c * 10) / 10}g C • ${Math.round(item.f * 10) / 10}g F</span>` : ""}
+            ${item.kcal > 0 ? `<span class="text-[#9da5ab]">~${Math.round(item.kcal)} kcal • ${Math.round(item.p * 10) / 10}g P • ${Math.round(item.c * 10) / 10}g C • ${Math.round(item.f * 10) / 10}g F${item.serving ? ` <span class="text-[#7e878e]">(${item.serving})</span>` : ""}</span>` : ""}
           `;
           textWrap.appendChild(metaRow);
 
