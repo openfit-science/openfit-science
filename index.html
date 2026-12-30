@@ -46,6 +46,13 @@ index.html
       color: #ffffff;
       border-color: #2b7de9;
     }
+    .toast-enter {
+      animation: toastSlide 0.25s ease-out;
+    }
+    @keyframes toastSlide {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -63,6 +70,10 @@ index.html
         <button data-tab="videos" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Video Library</button>
         <button data-tab="blog" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Blog</button>
         <button data-tab="recipes" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Recipes</button>
+        <button data-tab="grocery" id="grocery-tab-btn" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition inline-flex items-center gap-1.5">
+          <span>Grocery List</span>
+          <span id="grocery-badge" class="hidden px-1.5 py-0.2 rounded-full bg-[#2b7de9] text-white text-[10px] font-bold leading-tight">0</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -303,7 +314,7 @@ index.html
     <section id="tab-recipes" class="tab-panel hidden">
       <div class="mb-5">
         <h2 class="text-lg font-semibold text-white mb-1">Daily Recipes — What I Actually Eat</h2>
-        <p class="text-sm text-[#9da5ab]">Simple, repeatable meals with rough prep times, basic macros, and zero complicated meal-prep fluff.</p>
+        <p class="text-sm text-[#9da5ab]">Simple, repeatable meals with rough prep times, basic macros, and one-click Grocery List integration.</p>
       </div>
 
       <!-- Recipes Hub View -->
@@ -335,11 +346,77 @@ index.html
       </div>
     </section>
 
+    <!-- TAB 6: Grocery List -->
+    <section id="tab-grocery" class="tab-panel hidden">
+      <div class="mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-semibold text-white mb-1">Grocery List</h2>
+          <p class="text-sm text-[#9da5ab]">Saved automatically in your browser. Recipe items track macros &amp; include quick nutrition notes.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="copy-grocery-btn" class="px-3 py-1.5 rounded-md text-xs font-medium bg-[#222527] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff] transition">Copy List</button>
+          <button type="button" id="clear-checked-btn" class="px-3 py-1.5 rounded-md text-xs font-medium bg-[#222527] border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] transition">Clear Checked</button>
+          <button type="button" id="clear-all-grocery-btn" class="px-3 py-1.5 rounded-md text-xs font-medium bg-[#222527] border border-[#3a3f42] text-red-300 hover:border-red-400 transition">Clear All</button>
+        </div>
+      </div>
+
+      <!-- Running Macro Totals (Recipe Items Only) -->
+      <div class="card rounded-lg p-4 mb-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold text-white uppercase tracking-wide">Tracked Recipe Macro Totals</span>
+          <span id="grocery-count-label" class="text-[11px] text-[#9da5ab]">0 items on list</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="p-2.5 rounded-md bg-[#181a1b] border border-[#303437]">
+            <div id="total-kcal" class="text-lg font-bold text-white">0</div>
+            <div class="text-[11px] text-[#9da5ab]">Est. Calories</div>
+          </div>
+          <div class="p-2.5 rounded-md bg-[#181a1b] border border-[#303437]">
+            <div id="total-protein" class="text-lg font-bold text-[#6ab0ff]">0g</div>
+            <div class="text-[11px] text-[#9da5ab]">Protein</div>
+          </div>
+          <div class="p-2.5 rounded-md bg-[#181a1b] border border-[#303437]">
+            <div id="total-carbs" class="text-lg font-bold text-emerald-300">0g</div>
+            <div class="text-[11px] text-[#9da5ab]">Carbs</div>
+          </div>
+          <div class="p-2.5 rounded-md bg-[#181a1b] border border-[#303437]">
+            <div id="total-fat" class="text-lg font-bold text-amber-300">0g</div>
+            <div class="text-[11px] text-[#9da5ab]">Fat</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manual Custom Item Form -->
+      <form id="custom-grocery-form" class="card rounded-lg p-4 mb-5 flex flex-col sm:flex-row gap-2">
+        <input
+          type="text"
+          id="custom-item-input"
+          class="input-dark flex-1 px-3 py-2 rounded-md text-sm"
+          placeholder="Add a custom item (e.g., paper towels, onions, olive oil)..."
+          required
+        />
+        <button type="submit" class="btn-primary px-4 py-2 rounded-md text-sm font-semibold transition shrink-0">
+          + Add Item
+        </button>
+      </form>
+
+      <!-- Grocery List Items -->
+      <div id="grocery-empty-state" class="card rounded-lg p-8 text-center space-y-2">
+        <p class="text-sm text-[#cfd4d8]">Your grocery list is empty.</p>
+        <p class="text-xs text-[#9da5ab]">Add custom items above or head to the <strong>Recipes</strong> tab to click <strong>+ Add to List</strong> next to any ingredient.</p>
+        <button type="button" id="go-to-recipes-btn" class="mt-2 inline-block px-3 py-1.5 rounded-md text-xs font-semibold btn-primary transition">Browse Recipes →</button>
+      </div>
+      <ul id="grocery-list-ul" class="space-y-2.5"></ul>
+    </section>
+
   </main>
 
   <footer class="border-t border-[#2c3033] py-4 text-center text-xs text-[#9da5ab]">
     OpenFit Science • Powered directly by PubMed (NCBI E-utilities)
   </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs pointer-events-none"></div>
 
   <!-- Full-Size Image Lightbox Modal -->
   <div
@@ -366,6 +443,24 @@ index.html
   </div>
 
   <script>
+    // --- Toast Helper ---
+    const toastContainer = document.getElementById("toast-container");
+    function showToast(message, isSuccess = true) {
+      const toast = document.createElement("div");
+      toast.className = `toast-enter pointer-events-auto px-3.5 py-2.5 rounded-lg text-xs font-medium shadow-xl border ${
+        isSuccess
+          ? "bg-[#1f2937] border-[#2b7de9] text-white"
+          : "bg-[#222527] border-[#3a3f42] text-[#cfd4d8]"
+      }`;
+      toast.textContent = message;
+      toastContainer.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.25s ease";
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
     // --- Image Lightbox Logic ---
     const lightbox = document.getElementById("image-lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
@@ -428,6 +523,282 @@ index.html
 
     backToOriginBtn.addEventListener("click", () => {
       switchTab(returnTab, null);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // --- Grocery List State (localStorage) ---
+    const GROCERY_KEY = "openfit_grocery_list_v1";
+    let groceryItems = [];
+
+    function loadGroceryList() {
+      try {
+        const raw = localStorage.getItem(GROCERY_KEY);
+        groceryItems = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        groceryItems = [];
+      }
+    }
+
+    function saveGroceryList() {
+      try {
+        localStorage.setItem(GROCERY_KEY, JSON.stringify(groceryItems));
+      } catch (e) {
+        console.warn("Could not save grocery list:", e);
+      }
+      renderGroceryList();
+    }
+
+    // Ingredient macro & nudge metadata (matched by recipe ingredient keyword)
+    function getIngredientMeta(ingredientText) {
+      const t = ingredientText.toLowerCase();
+      if (t.includes("rolled oats") || t.includes("quick oats")) {
+        return { kcal: 150, p: 5, c: 27, f: 3, note: "Solid pick — oats bring beta-glucan fiber to help support healthy LDL cholesterol." };
+      }
+      if (t.includes("chia seeds")) {
+        return { kcal: 120, p: 4, c: 10, f: 8, note: "Great addition — packed with fiber and omega-3 fats." };
+      }
+      if (t.includes("flaxseed")) {
+        return { kcal: 75, p: 3, c: 4, f: 6, note: "Great pick — adds soluble fiber and healthy fats." };
+      }
+      if (t.includes("protein powder") || t.includes("whey isolate")) {
+        return { kcal: 120, p: 24, c: 2, f: 1, note: "Easy, high-efficiency protein boost for muscle recovery." };
+      }
+      if (t.includes("greek yogurt")) {
+        return { kcal: 65, p: 11, c: 4, f: 0, note: "High-protein staple — keeps you full with minimal calories." };
+      }
+      if (t.includes("almond milk")) {
+        return { kcal: 15, p: 0.5, c: 1, f: 1, note: "Light, low-calorie liquid base." };
+      }
+      if (t.includes("blueberries")) {
+        return { kcal: 30, p: 0, c: 7, f: 0, note: "Great pick — antioxidant-rich fruit with extra fiber." };
+      }
+      if (t.includes("strawberries")) {
+        return { kcal: 25, p: 0.5, c: 6, f: 0, note: "Low-calorie volume and extra vitamin C + fiber." };
+      }
+      if (t.includes("banana")) {
+        return { kcal: 55, p: 0.5, c: 14, f: 0, note: "Quick, digestible energy and potassium." };
+      }
+      if (t.includes("asian pear")) {
+        return { kcal: 30, p: 0, c: 7, f: 0, note: "Crisp, high-volume fruit with extra fiber." };
+      }
+      if (t.includes("egg whites")) {
+        return { kcal: 80, p: 17, c: 1, f: 0, note: "Almost pure lean protein — huge bang for your calorie buck." };
+      }
+      if (t.includes("turkey pepperoni")) {
+        return { kcal: 40, p: 5, c: 0, f: 2, note: "Smoky flavor and extra protein with less fat than regular pepperoni." };
+      }
+      if (t.includes("fat-free mozzarella")) {
+        return { kcal: 45, p: 9, c: 2, f: 0, note: "High-protein, low-fat cheese swap that melts nicely when covered." };
+      }
+      if (t.includes("part-skim mozzarella")) {
+        return { kcal: 80, p: 7, c: 1, f: 5, note: "Balanced protein and melt for breakfast bites." };
+      }
+      if (t.includes("chickpeas")) {
+        return { kcal: 90, p: 5, c: 15, f: 1.5, note: "Smart fiber + plant protein pick to thicken sauces naturally." };
+      }
+      if (t.includes("protein penne")) {
+        return { kcal: 190, p: 14, c: 34, f: 1.5, note: "Strong upgrade over standard pasta for protein and fiber." };
+      }
+      if (t.includes("tortilla")) {
+        return { kcal: 70, p: 5, c: 19, f: 2, note: "Huge fiber boost (~15g) for just ~70 calories." };
+      }
+      if (t.includes("tomato sauce") || t.includes("tomato & basil sauce")) {
+        return { kcal: 25, p: 1, c: 5, f: 0, note: "Low-calorie savory base with zero added heavy cream." };
+      }
+      if (t.includes("mini sweet peppers")) {
+        return { kcal: 10, p: 0.5, c: 2, f: 0, note: "Low-calorie crunch and micronutrients." };
+      }
+      if (t.includes("light mayonnaise")) {
+        return { kcal: 35, p: 0, c: 1, f: 3.5, note: "Lighter swap that keeps sauces creamy for fewer calories." };
+      }
+      if (t.includes("apricot jam") || t.includes("maple syrup") || t.includes("swerve") || t.includes("pudding mix") || t.includes("vanilla extract") || t.includes("rice vinegar") || t.includes("mustard") || t.includes("hot honey") || t.includes("xanthan gum") || t.includes("baking powder") || t.includes("cinnamon") || t.includes("curry powder") || t.includes("onion powder") || t.includes("parsley") || t.includes("salt") || t.includes("cooking spray") || t.includes("granola")) {
+        const isHoney = t.includes("hot honey");
+        return {
+          kcal: isHoney ? 30 : 5,
+          p: 0,
+          c: isHoney ? 8 : 1,
+          f: 0,
+          note: isHoney ? "Adds a sweet-heat kick for ~30 kcal." : "Flavor staple that makes hitting a deficit easier."
+        };
+      }
+      return { kcal: 0, p: 0, c: 0, f: 0, note: "Added from an OpenFit Science recipe." };
+    }
+
+    function addRecipeIngredientToGrocery(ingredientText, recipeTitle, silent = false) {
+      const meta = getIngredientMeta(ingredientText);
+      groceryItems.push({
+        id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+        name: ingredientText,
+        source: recipeTitle,
+        isRecipe: true,
+        checked: false,
+        kcal: meta.kcal,
+        p: meta.p,
+        c: meta.c,
+        f: meta.f,
+        note: meta.note
+      });
+      saveGroceryList();
+      if (!silent) {
+        showToast(`Added to list! ${meta.note}`);
+      }
+    }
+
+    function addAllRecipeIngredients(recipe) {
+      let added = 0;
+      recipe.ingredients.forEach((ing) => {
+        if (ing.toLowerCase().startsWith("optional")) return;
+        addRecipeIngredientToGrocery(ing, recipe.title, true);
+        added++;
+      });
+      showToast(`Added ${added} ingredients from ${recipe.title} to your Grocery List!`);
+    }
+
+    const groceryBadge = document.getElementById("grocery-badge");
+    const groceryListUl = document.getElementById("grocery-list-ul");
+    const groceryEmptyState = document.getElementById("grocery-empty-state");
+    const groceryCountLabel = document.getElementById("grocery-count-label");
+    const totalKcalEl = document.getElementById("total-kcal");
+    const totalProteinEl = document.getElementById("total-protein");
+    const totalCarbsEl = document.getElementById("total-carbs");
+    const totalFatEl = document.getElementById("total-fat");
+
+    function renderGroceryList() {
+      const totalItems = groceryItems.length;
+      if (totalItems > 0) {
+        groceryBadge.textContent = totalItems;
+        groceryBadge.classList.remove("hidden");
+        groceryEmptyState.classList.add("hidden");
+      } else {
+        groceryBadge.classList.add("hidden");
+        groceryEmptyState.classList.remove("hidden");
+      }
+
+      groceryCountLabel.textContent = `${totalItems} item${totalItems === 1 ? "" : "s"} on list`;
+
+      let sumKcal = 0, sumP = 0, sumC = 0, sumF = 0;
+      groceryItems.forEach((item) => {
+        if (item.isRecipe) {
+          sumKcal += Number(item.kcal || 0);
+          sumP += Number(item.p || 0);
+          sumC += Number(item.c || 0);
+          sumF += Number(item.f || 0);
+        }
+      });
+
+      totalKcalEl.textContent = Math.round(sumKcal);
+      totalProteinEl.textContent = `${Math.round(sumP)}g`;
+      totalCarbsEl.textContent = `${Math.round(sumC)}g`;
+      totalFatEl.textContent = `${Math.round(sumF)}g`;
+
+      groceryListUl.innerHTML = "";
+      groceryItems.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = `card rounded-lg p-3.5 flex items-start justify-between gap-3 transition ${item.checked ? "opacity-60" : ""}`;
+
+        const left = document.createElement("label");
+        left.className = "flex items-start gap-3 flex-1 cursor-pointer select-none";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = Boolean(item.checked);
+        checkbox.className = "mt-0.5 accent-[#2b7de9] w-4 h-4 shrink-0";
+        checkbox.addEventListener("change", () => {
+          item.checked = checkbox.checked;
+          saveGroceryList();
+        });
+
+        const textWrap = document.createElement("div");
+        textWrap.className = "space-y-1 flex-1";
+
+        const nameEl = document.createElement("div");
+        nameEl.className = `text-sm font-medium ${item.checked ? "line-through text-[#9da5ab]" : "text-white"}`;
+        nameEl.textContent = item.name;
+        textWrap.appendChild(nameEl);
+
+        if (item.isRecipe) {
+          const metaRow = document.createElement("div");
+          metaRow.className = "flex flex-wrap items-center gap-2 text-[11px]";
+          metaRow.innerHTML = `
+            <span class="px-1.5 py-0.5 rounded bg-[#2b7de9]/20 text-[#6ab0ff] font-medium">${item.source}</span>
+            ${item.kcal > 0 ? `<span class="text-[#9da5ab]">~${item.kcal} kcal • ${item.p}g P • ${item.c}g C • ${item.f}g F</span>` : ""}
+          `;
+          textWrap.appendChild(metaRow);
+
+          if (item.note) {
+            const noteEl = document.createElement("div");
+            noteEl.className = "text-[11px] text-emerald-300/90";
+            noteEl.textContent = `✓ ${item.note}`;
+            textWrap.appendChild(noteEl);
+          }
+        } else {
+          const customTag = document.createElement("div");
+          customTag.className = "text-[11px] text-[#9da5ab]";
+          customTag.textContent = "Custom item";
+          textWrap.appendChild(customTag);
+        }
+
+        left.appendChild(checkbox);
+        left.appendChild(textWrap);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "text-[#9da5ab] hover:text-red-400 text-lg leading-none px-1.5 transition";
+        delBtn.title = "Remove item";
+        delBtn.textContent = "×";
+        delBtn.addEventListener("click", () => {
+          groceryItems = groceryItems.filter((i) => i.id !== item.id);
+          saveGroceryList();
+        });
+
+        li.appendChild(left);
+        li.appendChild(delBtn);
+        groceryListUl.appendChild(li);
+      });
+    }
+
+    document.getElementById("custom-grocery-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("custom-item-input");
+      const val = inp.value.trim();
+      if (!val) return;
+      groceryItems.push({
+        id: Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+        name: val,
+        source: "Custom",
+        isRecipe: false,
+        checked: false,
+        kcal: 0, p: 0, c: 0, f: 0, note: ""
+      });
+      inp.value = "";
+      saveGroceryList();
+      showToast(`Added "${val}" to your Grocery List`, false);
+    });
+
+    document.getElementById("clear-checked-btn").addEventListener("click", () => {
+      groceryItems = groceryItems.filter((i) => !i.checked);
+      saveGroceryList();
+    });
+
+    document.getElementById("clear-all-grocery-btn").addEventListener("click", () => {
+      if (!groceryItems.length) return;
+      groceryItems = [];
+      saveGroceryList();
+      showToast("Grocery list cleared.", false);
+    });
+
+    document.getElementById("copy-grocery-btn").addEventListener("click", () => {
+      if (!groceryItems.length) return;
+      const lines = groceryItems.map((i) => `${i.checked ? "[x]" : "[ ]"} ${i.name}`);
+      navigator.clipboard.writeText(lines.join("\n")).then(() => {
+        showToast("Copied grocery list to clipboard!");
+      }).catch(() => {
+        showToast("Could not copy automatically—select and copy manually.", false);
+      });
+    });
+
+    document.getElementById("go-to-recipes-btn").addEventListener("click", () => {
+      switchTab("recipes", null);
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
@@ -1486,23 +1857,60 @@ index.html
 
       const body = document.createElement("div");
       body.className = "space-y-4 text-sm text-[#cfd4d8]";
-      body.innerHTML = `
-        <div>
-          <h4 class="text-xs font-semibold text-white uppercase tracking-wide mb-2">Ingredients</h4>
-          <ul class="list-disc list-inside space-y-1 text-sm text-[#cfd4d8]">
-            ${r.ingredients.map((i) => `<li>${i}</li>`).join("")}
-          </ul>
-        </div>
-        <div>
-          <h4 class="text-xs font-semibold text-white uppercase tracking-wide mb-2">Instructions</h4>
-          <ol class="list-decimal list-inside space-y-2 text-sm text-[#cfd4d8]">
-            ${r.steps.map((s) => `<li>${s}</li>`).join("")}
-          </ol>
-        </div>
-        <div class="p-3 rounded bg-[#2b7de9]/15 border-l-2 border-[#4da3ff] text-xs text-[#e8e6e3] leading-relaxed">
-          <strong class="text-[#6ab0ff]">${r.tipLabel || "Tip"}:</strong> ${r.tip}
-        </div>
+
+      const ingSection = document.createElement("div");
+      const ingHeader = document.createElement("div");
+      ingHeader.className = "flex flex-wrap items-center justify-between gap-2 mb-2";
+      ingHeader.innerHTML = `<h4 class="text-xs font-semibold text-white uppercase tracking-wide">Ingredients</h4>`;
+      const addAllBtn = document.createElement("button");
+      addAllBtn.type = "button";
+      addAllBtn.className = "px-2.5 py-1 rounded text-[11px] font-semibold bg-[#2b7de9]/20 border border-[#2b7de9]/50 text-[#6ab0ff] hover:bg-[#2b7de9] hover:text-white transition";
+      addAllBtn.textContent = "+ Add All to Grocery List";
+      addAllBtn.addEventListener("click", () => addAllRecipeIngredients(r));
+      ingHeader.appendChild(addAllBtn);
+      ingSection.appendChild(ingHeader);
+
+      const ingList = document.createElement("ul");
+      ingList.className = "space-y-1.5 text-sm text-[#cfd4d8]";
+      r.ingredients.forEach((ing) => {
+        const li = document.createElement("li");
+        li.className = "flex items-center justify-between gap-3 py-1 border-b border-[#303437]/50 last:border-b-0";
+        const span = document.createElement("span");
+        span.textContent = ing;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "shrink-0 px-2 py-0.5 rounded text-[11px] font-medium bg-[#181a1b] border border-[#3a3f42] text-[#6ab0ff] hover:border-[#4da3ff] hover:text-white transition";
+        btn.textContent = "+ List";
+        btn.addEventListener("click", () => {
+          addRecipeIngredientToGrocery(ing, r.title, false);
+          btn.textContent = "✓ Added";
+          btn.classList.add("border-emerald-500/60", "text-emerald-300");
+          setTimeout(() => {
+            btn.textContent = "+ List";
+            btn.classList.remove("border-emerald-500/60", "text-emerald-300");
+          }, 1600);
+        });
+        li.appendChild(span);
+        li.appendChild(btn);
+        ingList.appendChild(li);
+      });
+      ingSection.appendChild(ingList);
+      body.appendChild(ingSection);
+
+      const stepsWrap = document.createElement("div");
+      stepsWrap.innerHTML = `
+        <h4 class="text-xs font-semibold text-white uppercase tracking-wide mb-2">Instructions</h4>
+        <ol class="list-decimal list-inside space-y-2 text-sm text-[#cfd4d8]">
+          ${r.steps.map((s) => `<li>${s}</li>`).join("")}
+        </ol>
       `;
+      body.appendChild(stepsWrap);
+
+      const tipWrap = document.createElement("div");
+      tipWrap.className = "p-3 rounded bg-[#2b7de9]/15 border-l-2 border-[#4da3ff] text-xs text-[#e8e6e3] leading-relaxed";
+      tipWrap.innerHTML = `<strong class="text-[#6ab0ff]">${r.tipLabel || "Tip"}:</strong> ${r.tip}`;
+      body.appendChild(tipWrap);
+
       article.appendChild(body);
 
       if (r.researchQuery) {
@@ -1558,14 +1966,27 @@ index.html
           <div class="text-[11px] font-medium text-[#6ab0ff] pt-1">${r.macros.split("|")[0].trim()}</div>
         `;
 
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "self-start text-xs font-medium text-[#6ab0ff] hover:underline";
-        btn.textContent = "View Recipe →";
-        btn.addEventListener("click", () => openRecipe(r));
+        const btnRow = document.createElement("div");
+        btnRow.className = "flex items-center justify-between gap-2 pt-1";
+
+        const viewBtn = document.createElement("button");
+        viewBtn.type = "button";
+        viewBtn.className = "text-xs font-medium text-[#6ab0ff] hover:underline";
+        viewBtn.textContent = "View Recipe →";
+        viewBtn.addEventListener("click", () => openRecipe(r));
+
+        const quickAddBtn = document.createElement("button");
+        quickAddBtn.type = "button";
+        quickAddBtn.className = "px-2 py-1 rounded text-[11px] font-medium bg-[#181a1b] border border-[#3a3f42] text-[#cfd4d8] hover:border-[#4da3ff] hover:text-white transition";
+        quickAddBtn.textContent = "+ List";
+        quickAddBtn.title = "Add recipe ingredients to Grocery List";
+        quickAddBtn.addEventListener("click", () => addAllRecipeIngredients(r));
+
+        btnRow.appendChild(viewBtn);
+        btnRow.appendChild(quickAddBtn);
 
         card.appendChild(top);
-        card.appendChild(btn);
+        card.appendChild(btnRow);
         recipesGrid.appendChild(card);
       });
     }
@@ -1783,11 +2204,13 @@ index.html
 
     // --- Initialize all tabs ---
     window.addEventListener("DOMContentLoaded", () => {
+      loadGroceryList();
       showRotatedPresets();
       renderMyths();
       renderChannels();
       renderBlog();
       renderRecipes();
+      renderGroceryList();
 
       const params = new URLSearchParams(window.location.search);
       const q = params.get("q");
